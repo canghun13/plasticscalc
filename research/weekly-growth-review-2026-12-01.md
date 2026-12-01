@@ -68,7 +68,9 @@ Scores are decision judgments, not forecasts. [Improve Your Injection Molding](h
 
 ## Deployment
 
-Await exact runtime SHA Pages, real sources and browser acceptance before closing.
+- Runtime `8381553dd4f51367cdcc46e7a46ded5ccd9a8561` pushed to main; exact [Pages run 46556855453](https://github.com/canghun13/plasticscalc/actions/runs/46556855453) succeeded. All **17 real resources** responded 200/HTTPS apex and matched the commit including five shared core-JS URL versions, Parts Per Hour, predecessor pages, homepage, robots and sitemap.
+- Actual production Edge **101 indexable pages / 227 viewport states / 37 interaction groups** PASS. Target six widths, other 100 pages at 390/1024. Actual 390 and 1024 screenshots inspected. Full-cycle results, blank/error/edit/Reset, safe count, sampled contrast 4.6776:1, no monitored warnings/errors/resources/overflow/offscreen/target field overlap/clipping. Parts Per Shift, Shot Size, Runner, Cycle Time and Masterbatch regression controls passed, six badges loaded and fresh Decline/no analytics. Owned QA browsers/local server closed.
+- Operationally ready. Document-only closure follows; the final report verifies exact final Pages and clean local/origin/actual-remote equality.
 
 ## Next
 

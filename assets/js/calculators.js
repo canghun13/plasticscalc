@@ -23,6 +23,15 @@ const fmt=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{maximumFractionDi
 const fmtRate=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{maximumSignificantDigits:8}).format(n):'Check inputs';
 const fmtProjectedArea=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{maximumSignificantDigits:8,notation:n!==0&&(Math.abs(n)>=1e9||Math.abs(n)<1e-6)?'scientific':'standard'}).format(n):'Check inputs';
 const fmtShotMass=fmtProjectedArea;
+const fmtLotHours=n=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:4,notation:n<1e-6||n>=1e9?'scientific':'standard'}).format(n);
+function calculatePartsLot(cycle,cavities,target){
+  if(!Number.isFinite(cycle)||cycle<=0||!Number.isSafeInteger(cavities)||cavities<1||!Number.isSafeInteger(target)||target<1)throw new RangeError('Enter a positive cycle time, whole cavity count and whole target quantity.');
+  // Integer division keeps the last full shot exact even at the safe-integer boundary.
+  const n=BigInt(target),c=BigInt(cavities),shots=(n+c-1n)/c,gross=shots*c;
+  const seconds=Number(shots)*cycle;
+  if(gross>BigInt(Number.MAX_SAFE_INTEGER)||!Number.isFinite(seconds))throw new RangeError('The planned count or run time is too large. Review the values and units.');
+  return {shots:Number(shots),gross:Number(gross),extra:Number(gross-n),seconds};
+}
 function calculateShotMass(v){
   const parts=v.weight*v.cavities,moldedMass=parts+v.runner,allowance=moldedMass*(v.cushion/100);
   // Keep the legacy planning value for the registry; the page leads with physical molded mass.
@@ -115,25 +124,50 @@ function mountCalculator(){
   if(root.dataset.calculator==='projected-area'){mountProjectedArea(root);return}
   if(root.dataset.scrapWorkflow==='runs'){mountScrapRate(root);return}
   const isPartsPerHour=root.dataset.calculator==='parts-per-hour';
+  const hasPartsLot=isPartsPerHour&&root.dataset.partsWorkflow==='lot';
   const isShotSize=root.dataset.calculator==='shot-size';
+  const lotField=hasPartsLot?'<div class="calc-field"><label for="lot-target">Target molded parts (optional)</label><input id="lot-target" name="lotTarget" type="number" inputmode="numeric" min="1" step="1" aria-describedby="lot-target-unit"><span class="unit" id="lot-target-unit">Whole parts, before rejects. Leave blank for rate only.</span></div>':'';
+  const lotSummary=hasPartsLot?'<section data-lot-result hidden aria-label="Theoretical lot estimate"><p>Theoretical lot estimate</p><dl class="rate-summary"><div><dt>Full cycles required</dt><dd data-lot-metric="shots"></dd></div><div><dt>Uninterrupted run time</dt><dd data-lot-metric="seconds"></dd></div><div><dt>Gross molded parts</dt><dd data-lot-metric="gross"></dd></div><div><dt>Parts above target</dt><dd data-lot-metric="extra"></dd></div></dl></section>':'';
   const rateSummary=isPartsPerHour?'<dl class="rate-summary" aria-label="Theoretical rate breakdown"><div><dt>Cycles per hour</dt><dd data-rate-metric="cyclesPerHour">—</dd></div><div><dt>Parts per minute</dt><dd data-rate-metric="partsPerMinute">—</dd></div><div><dt>Parts per cycle</dt><dd data-rate-metric="partsPerCycle">—</dd></div></dl>':'';
-  root.innerHTML=`<section class="calc-workstation" aria-label="${tool.name} calculator"><div class="panel calc-input-panel"><p class="workspace-label">Input parameters</p><h2>Calculate ${tool.name}</h2><form id="calc-form" novalidate>${tool.inputs.map(field).join('')}<div class="calc-controls"><button type="submit">Calculate</button><button class="secondary" type="reset">Reset values</button></div><p class="form-error" id="calc-error" role="alert" hidden></p></form></div><aside class="panel result calc-result-panel" aria-live="polite" aria-atomic="true"><p>${isPartsPerHour?'Theoretical rate':isShotSize?'Molded shot mass':'Estimated result'}</p><div class="number" id="calc-value">—</div><p id="calc-detail">Enter values and calculate.</p>${rateSummary}</aside></section>`;
+  root.innerHTML=`<section class="calc-workstation" aria-label="${tool.name} calculator"><div class="panel calc-input-panel"><p class="workspace-label">Input parameters</p><h2>Calculate ${tool.name}</h2><form id="calc-form" novalidate>${tool.inputs.map(field).join('')}${lotField}<div class="calc-controls"><button type="submit">Calculate</button><button class="secondary" type="reset">Reset values</button></div><p class="form-error" id="calc-error" role="alert" hidden></p></form></div><aside class="panel result calc-result-panel" aria-live="polite" aria-atomic="true"><p>${isPartsPerHour?'Theoretical rate':isShotSize?'Molded shot mass':'Estimated result'}</p><div class="number" id="calc-value">—</div><p id="calc-detail">Enter values and calculate.</p>${rateSummary}${lotSummary}</aside></section>`;
   const form=root.querySelector('form');
   if(isPartsPerHour){const cavityInput=form.querySelector('[name="cavities"]');cavityInput.step='1';cavityInput.min='1'}
   const error=root.querySelector('#calc-error');
   const value=root.querySelector('#calc-value');
   const detail=root.querySelector('#calc-detail');
   const metrics=[...root.querySelectorAll('[data-rate-metric]')];
-  const showError=message=>{error.hidden=false;error.textContent=message;value.textContent='—';detail.textContent='Correct the input and calculate again.';metrics.forEach(metric=>metric.textContent='—');form.querySelector('[aria-invalid="true"]')?.focus()};
+  const lot=hasPartsLot?root.querySelector('[data-lot-result]'):null;
+  const lotMetrics=lot?[...lot.querySelectorAll('[data-lot-metric]')]:[];
+  const lotInput=hasPartsLot?form.querySelector('[name="lotTarget"]'):null;
+  const renderLot=estimate=>{
+    if(!lot)return;
+    lot.hidden=!estimate;
+    for(const cell of lotMetrics){
+      const key=cell.dataset.lotMetric,v=estimate?.[key];
+      cell.textContent=v===undefined?'':key==='seconds'?`${fmtProjectedArea(v)} s${v/3600>0?` (≈${fmtLotHours(v/3600)} h)`:''}`:fmt(v);
+    }
+  };
+  const showError=message=>{error.hidden=false;error.textContent=message;value.textContent='—';detail.textContent='Correct the input and calculate again.';metrics.forEach(metric=>metric.textContent='—');renderLot(null);form.querySelector('[aria-invalid="true"]')?.focus()};
   const calculate=()=>{
     const values=Object.fromEntries(new FormData(form));
     let invalid='';
+    const target=lotInput?(values.lotTarget??'').trim():'';
+    if(lotInput)delete values.lotTarget;
     Object.keys(values).forEach(key=>{const raw=values[key];values[key]=Number(raw);const input=form.querySelector(`[name="${key}"]`);const badCavities=key==='cavities'&&(!Number.isSafeInteger(values[key])||values[key]<1);const bad=raw.trim()===''||!Number.isFinite(values[key])||values[key]<0||badCavities;input.setAttribute('aria-invalid',bad?'true':'false');if(bad&&!invalid)invalid=badCavities?'Cavities must be a positive whole number.':`Enter a valid non-negative value for ${tool.inputs.find(input=>input[0]===key)[1]}.`});
     invalid||=validateDomain(root.dataset.calculator,values);
+    if(lotInput){
+      const badTarget=lotInput.validity.badInput||(target!==''&&(!/^\d+$/.test(target)||!Number.isSafeInteger(Number(target))||Number(target)<1));
+      lotInput.setAttribute('aria-invalid',badTarget?'true':'false');
+      if(badTarget)invalid||='Target molded parts must be a positive whole number, or blank for rate only.';
+    }
     if(invalid){showError(invalid);return}
+    let estimate=null;
+    if(target){try{estimate=calculatePartsLot(values.cycle,values.cavities,Number(target))}catch(e){lotInput.setAttribute('aria-invalid','true');showError(e.message);return}}
     try{const result=tool.calc(values);const primary=isShotSize?result.moldedMass:result.value;if(!Number.isFinite(result.value)||!Number.isFinite(primary))throw Error();const format=isPartsPerHour?fmtRate:isShotSize?fmtShotMass:fmt;error.hidden=true;value.textContent=`${format(primary)} ${result.unit}`;detail.textContent=result.detail;metrics.forEach(metric=>metric.textContent=format(result.metrics?.[metric.dataset.rateMetric]))}catch{showError('These inputs cannot produce a valid estimate. Review the values and units.')}
+    if(error.hidden)renderLot(estimate);
   };
   form.addEventListener('submit',event=>{event.preventDefault();calculate()});
+  if(lot)form.addEventListener('input',()=>renderLot(null));
   form.addEventListener('reset',()=>setTimeout(calculate));
   calculate();
 }

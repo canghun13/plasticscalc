@@ -1,5 +1,13 @@
 # PlasticsCalc — Project Handover
 
+## Latest weekly state — 2026-12-01
+
+- **EXISTING-UPGRADE GO — Parts Per Hour theoretical target lot run time.** Details: `research/weekly-growth-review-2026-12-01.md`. Clean canonical main started local/cached/actual `4ae694412be7f8621407edfb7a221bb0ed0cee90`; ls-remote before fetch, 0/0, no pull. No new URL, calculator, cluster, sitemap update; 102 public/101 indexable/63 tools. Film latest cluster, Parts Per Hour latest growth upgrade.
+- Five exact current exports read-only. GSC Aug29–Nov28 **166 clicks/10,192 impressions/1.6287%/~20.96**. Nov22–28 1,152/8/0.6944%/29.59 vs Nov15–21 898/17/1.8931%/18.85. +28.29% impressions, −52.94% clicks, −1.1987pp CTR, position 10.74 worse; no causal claim. Projected57/2675, Scrap9/1266, Parts7/1145, Shot8/339, Runner4/180 rolling.
+- Coverage Sep4–Nov27 same eight discovered URLs; Wall Thickness still absent but index state unknown and no Crawled export. GA4 Nov3–30 19 active/18 new/194 events; Google7 first-user/8 sessions, Bing5/6. Bing page81rows 1,758/110, query837rows 1,350/113, undated and non-additive. Spreadsheet import and independent GSC period reconciliation passed.
+- Live baseline previous Shot/Runner/Masterbatch preserved, no reproduced hard defect. Parts85 GO versus Projected73 and Scrap69 observe. Market has existing production-time calculator; no unique-gap or quantified target-lot-demand claim. Priority C not entered; historic exclusions retained.
+- One existing page, shared JS targeted by page opt-in, generator and tests. Optional gross target rounded up to whole cycles, run time and surplus, no setup/stops/rejects. 1,001 @ 4 cavities/30s gives 251 cycles, 7,530s, 1,004 gross, surplus 3; blank retains 480/hour. No CSS/URLs/headers/footer/robots/sitemap changed. 30 suites/62 syntax/verifier PASS, new 7 arithmetic/11 invalid cases; deployment and actual rerun pending initial record.
+
 ## Latest weekly state — 2026-11-24
 
 - **FIX — Shot Size molded mass versus allowance.** Details: `research/weekly-growth-review-2026-11-24.md`. Clean canonical `main` started local/cached/actual `88015f7cb2b2565522ead0e4506dee6cbeab68f9`, fetched after ls-remote, 0/0/no pull. No new tool, URL, cluster or sitemap change. Inventory 102 public/101 indexable/63 tools; Film latest cluster, Runner latest search-led upgrade.

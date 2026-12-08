@@ -40,13 +40,22 @@ function calculateShotMass(v){
 }
 const field=([key,label,defaultValue,unit])=>`<div class="calc-field"><label for="${key}">${label}</label><input id="${key}" name="${key}" type="number" step="${key==='cavities'?'1':'any'}" min="${key==='cavities'?'1':'0'}" required value="${defaultValue}" aria-describedby="${key}-unit"><span class="unit" id="${key}-unit">${unit||'Unitless input'}</span></div>`;
 
+const maxProjectionGroups=20;
 function validateProjectedArea(v){
   const method=v.method??'rectangle';
   const units=v.units??'metric';
-  if(!['rectangle','circle','cad'].includes(method))return'Choose a supported projected-area method.';
+  if(!['rectangle','circle','cad','family'].includes(method))return'Choose a supported projected-area method.';
   if(!['metric','imperial'].includes(units))return'Choose a supported unit system.';
-  if(!Number.isSafeInteger(v.cavities)||v.cavities<1)return'Cavities must be a positive whole number.';
   if(!Number.isFinite(v.runner)||v.runner<0)return'Runner/feed-system area must be finite and zero or greater.';
+  if(method==='family'){
+    if(!Array.isArray(v.groups)||v.groups.length<1||v.groups.length>maxProjectionGroups)return'Enter between 1 and 20 cavity groups.';
+    for(const [i,g] of v.groups.entries()){
+      if(!g||!Number.isFinite(g.area)||g.area<=0)return`Group ${i+1}: enter a positive projected area per cavity.`;
+      if(!Number.isSafeInteger(g.count)||g.count<1)return`Group ${i+1}: enter a positive whole cavity count.`;
+    }
+    return'';
+  }
+  if(!Number.isSafeInteger(v.cavities)||v.cavities<1)return'Cavities must be a positive whole number.';
   const keys=method==='rectangle'?['length','width']:method==='circle'?['diameter']:['area'];
   if(keys.some(key=>!Number.isFinite(v[key])||v[key]<=0))return'Enter a finite, positive value for every active geometry input.';
   return'';
@@ -59,6 +68,13 @@ function calculateProjectedArea(v){
   const metric=(v.units??'metric')==='metric';
   const dimensionScale=metric?0.1:2.54; // entered length to cm
   const areaScale=metric?1:6.4516; // entered area to cm²
+  if(method==='family'){
+    const groups=v.groups.map(g=>(g.area*areaScale)*g.count);
+    const cavitiesArea=groups.reduce((sum,area)=>sum+area,0),runnerArea=v.runner*areaScale;
+    const value=cavitiesArea+runnerArea,squareInches=value/6.4516;
+    if(groups.some(n=>!Number.isFinite(n)||n<=0)||![cavitiesArea,runnerArea,value,squareInches].every(Number.isFinite)||squareInches<=0)throw Error('The geometry is outside the supported numeric range.');
+    return{value,unit:'cm²',groups,detail:'Total projection = sum of cavity-group subtotals + the complete feed system, counted once.',metrics:{perCavity:null,cavitiesArea,runnerArea,squareInches}};
+  }
   const perCavity=method==='rectangle'?(v.length*dimensionScale)*(v.width*dimensionScale):method==='circle'?Math.PI*(v.diameter*dimensionScale/2)**2:v.area*areaScale;
   const cavitiesArea=perCavity*v.cavities;
   const runnerArea=v.runner*areaScale;
@@ -68,7 +84,7 @@ function calculateProjectedArea(v){
 }
 
 function mountProjectedArea(root){
-root.innerHTML=`<section class="calc-workstation" aria-label="Projected Area calculator"><div class="panel calc-input-panel"><p class="workspace-label">Geometry record</p><h2>Calculate Projected Area</h2><form novalidate><div class="calc-field"><label for="projection-method">Per-cavity input method</label><select id="projection-method" name="method" aria-describedby="projection-method-unit"><option value="rectangle">Rectangle</option><option value="circle">Circle</option><option value="cad">Known/CAD area</option></select><span class="unit" id="projection-method-unit">One cavity, viewed along mold opening</span></div><div class="calc-field"><label for="projection-units">Input units</label><select id="projection-units" name="units" aria-describedby="projection-units-unit"><option value="metric">mm + cm²</option><option value="imperial">in + in²</option></select><span class="unit" id="projection-units-unit">Changing units converts entered values</span></div>${field(['length','Projected length',120,'mm'])}${field(['width','Projected width',80,'mm'])}${field(['diameter','Projected diameter',100,'mm'])}${field(['area','Projected area of one cavity',96,'cm²'])}${field(['cavities','Identical cavities',2,'whole cavities'])}${field(['runner','Complete runner/feed-system projected area',12,'cm²'])}<p class="projection-help">Enter the feed-system projection for the whole mold once. For different cavity shapes, enter the verified sum of their projections in Known/CAD mode with cavities = 1; add the feed-system area separately.</p><div class="calc-controls"><button type="submit">Calculate</button><button class="secondary" type="reset">Reset values</button></div><p class="form-error" role="alert" hidden></p></form></div><aside class="panel result calc-result-panel" aria-live="polite" aria-atomic="true"><p>Total projected mold area</p><div class="number" id="calc-value">—</div><dl class="projection-summary"><div><dt>Total in square inches</dt><dd data-projection-metric="squareInches">—</dd></div><div><dt>One cavity</dt><dd data-projection-metric="perCavity">—</dd></div><div><dt>All cavities</dt><dd data-projection-metric="cavitiesArea">—</dd></div><div><dt>Runner/feed system</dt><dd data-projection-metric="runnerArea">—</dd></div></dl><p id="calc-detail">Enter values and calculate.</p><p class="projection-help">Use the square-inch total in the <a href="/tools/injection-molding/clamp-tonnage.html">Clamp Tonnage Calculator</a>, which takes in². Keep the cavity-pressure basis with the area record.</p></aside></section>`;
+root.innerHTML=`<section class="calc-workstation" aria-label="Projected Area calculator"><div class="panel calc-input-panel"><p class="workspace-label">Geometry record</p><h2>Calculate Projected Area</h2><form novalidate><div class="calc-field"><label for="projection-method">Projection input method</label><select id="projection-method" name="method" aria-describedby="projection-method-unit"><option value="rectangle">Rectangle</option><option value="circle">Circle</option><option value="cad">Known/CAD area</option><option value="family">Mixed CAD cavity groups</option></select><span class="unit" id="projection-method-unit">Use projections viewed along mold opening</span></div><div class="calc-field"><label for="projection-units">Input units</label><select id="projection-units" name="units" aria-describedby="projection-units-unit"><option value="metric">mm + cm²</option><option value="imperial">in + in²</option></select><span class="unit" id="projection-units-unit">Changing units converts entered values</span></div>${field(['length','Projected length',120,'mm'])}${field(['width','Projected width',80,'mm'])}${field(['diameter','Projected diameter',100,'mm'])}${field(['area','Projected area of one cavity',96,'cm²'])}${field(['cavities','Identical cavities',2,'whole cavities'])}<section class="projection-groups" data-projection-groups hidden aria-label="Mixed CAD cavity groups"><div data-projection-rows></div><button type="button" class="secondary" data-projection-add>Add cavity group</button><p class="projection-help">Up to 20 groups. Enter one verified area per cavity and the number of identical copies in that group.</p></section>${field(['runner','Complete runner/feed-system projected area',12,'cm²'])}<p class="projection-help">Enter the feed-system projection for the whole mold once. For different cavity shapes, use Mixed CAD cavity groups, or enter a verified combined area with cavities = 1.</p><div class="calc-controls"><button type="submit">Calculate</button><button class="secondary" type="reset">Reset values</button></div><p class="form-error" role="alert" hidden></p></form></div><aside class="panel result calc-result-panel" aria-live="polite" aria-atomic="true"><p>Total projected mold area</p><div class="number" id="calc-value">—</div><dl class="projection-summary"><div><dt>Total in square inches</dt><dd data-projection-metric="squareInches">—</dd></div><div><dt>Area of one cavity</dt><dd data-projection-metric="perCavity">—</dd></div><div><dt>All cavities</dt><dd data-projection-metric="cavitiesArea">—</dd></div><div><dt>Runner/feed system</dt><dd data-projection-metric="runnerArea">—</dd></div></dl><section data-projection-group-results hidden aria-label="Cavity group subtotals"><p>Cavity group subtotals</p><dl class="projection-summary" data-projection-subtotals></dl></section><p id="calc-detail">Enter values and calculate.</p><p class="projection-help">Use the square-inch total in the <a href="/tools/injection-molding/clamp-tonnage.html">Clamp Tonnage Calculator</a>, which takes in². Keep the cavity-pressure basis with the area record.</p></aside></section>`;
   const form=root.querySelector('form');
   const method=form.querySelector('[name="method"]');
   const units=form.querySelector('[name="units"]');
@@ -76,29 +92,86 @@ root.innerHTML=`<section class="calc-workstation" aria-label="Projected Area cal
   const value=root.querySelector('#calc-value');
   const detail=root.querySelector('#calc-detail');
   const metrics=[...root.querySelectorAll('[data-projection-metric]')];
+  const groups=form.querySelector('[data-projection-groups]');
+  const rows=groups.querySelector('[data-projection-rows]');
+  const addGroup=groups.querySelector('[data-projection-add]');
+  const groupResults=root.querySelector('[data-projection-group-results]');
+  const subtotals=groupResults.querySelector('[data-projection-subtotals]');
+  let nextGroupId=0;
+  const areaUnit=()=>units.value==='metric'?'cm²':'in²';
+  const family=()=>method.value==='family';
+  const createGroup=()=>{
+    const id=++nextGroupId;
+    const row=document.createElement('fieldset');
+    row.className='projection-group';
+    row.innerHTML=`<legend></legend><div class="projection-group-fields"><div class="calc-field"><label for="projection-group-area-${id}">Area of one cavity</label><input id="projection-group-area-${id}" data-group-area type="number" min="0" step="any" aria-describedby="projection-group-unit-${id}"><span class="unit" id="projection-group-unit-${id}">${areaUnit()}</span></div><div class="calc-field"><label for="projection-group-count-${id}">Cavities in group</label><input id="projection-group-count-${id}" data-group-count type="number" min="1" step="1" inputmode="numeric" value="1"><span class="unit">Whole cavities</span></div></div><button type="button" class="secondary" data-projection-remove>Remove group</button>`;
+    rows.append(row);return row;
+  };
+  const renderGroups=areas=>{
+    groupResults.hidden=!areas;subtotals.replaceChildren();
+    if(!areas)return;
+    for(const [i,area] of areas.entries()){
+      const item=document.createElement('div'),key=document.createElement('dt'),amount=document.createElement('dd');
+      key.textContent=`Group ${i+1}`;amount.textContent=`${fmtProjectedArea(area)} cm²`;
+      item.append(key,amount);subtotals.append(item);
+    }
+  };
   const input=key=>form.querySelector(`[name="${key}"]`);
   input('cavities').step='1';input('cavities').min='1';
   let previousUnits='metric';
   const configure=()=>{
-    const active=method.value==='rectangle'?['length','width']:method.value==='circle'?['diameter']:['area'];
+    const active=method.value==='rectangle'?['length','width']:method.value==='circle'?['diameter']:method.value==='cad'?['area']:[];
     for(const key of ['length','width','diameter','area']){const element=input(key);element.disabled=!active.includes(key);element.closest('.calc-field').hidden=element.disabled;root.querySelector(`#${key}-unit`).textContent=key==='area'?(units.value==='metric'?'cm²':'in²'):(units.value==='metric'?'mm':'in')}
     root.querySelector('#runner-unit').textContent=units.value==='metric'?'cm²':'in²';
+    input('cavities').disabled=family();input('cavities').closest('.calc-field').hidden=family();
+    groups.hidden=!family();
+    addGroup.disabled=!family()||rows.children.length>=maxProjectionGroups;
+    for(const [i,row] of [...rows.children].entries()){
+      row.querySelector('legend').textContent=`Group ${i+1}`;
+      row.querySelector('.unit').textContent=areaUnit();
+      for(const control of row.querySelectorAll('input'))control.disabled=!family();
+      const remove=row.querySelector('[data-projection-remove]');
+      remove.disabled=!family()||rows.children.length===1;
+      remove.setAttribute('aria-label',`Remove group ${i+1}`);
+    }
   };
-  const fail=message=>{error.textContent=message;error.hidden=false;value.textContent='—';metrics.forEach(element=>element.textContent='—');detail.textContent='Correct the input and calculate again.'};
+  const clearResult=message=>{value.textContent='—';metrics.forEach(element=>element.textContent='—');renderGroups(null);detail.textContent=message};
+  const pending=()=>{error.hidden=true;clearResult('Enter verified group areas and calculate.')};
+  const fail=message=>{error.textContent=message;error.hidden=false;clearResult('Correct the input and calculate again.')};
   const calculate=()=>{
     const data=Object.fromEntries(new FormData(form));
     for(const [key,raw]of Object.entries(data)){if(key==='method'||key==='units')continue;const element=input(key);const bad=raw.trim()===''||!Number.isFinite(Number(raw));element.setAttribute('aria-invalid',String(bad));if(bad){fail(`Enter a number for ${element.labels[0].textContent}.`);return}data[key]=Number(raw)}
+    if(family())data.groups=[...rows.children].map(row=>{
+      const area=row.querySelector('[data-group-area]'),count=row.querySelector('[data-group-count]'),a=Number(area.value),n=Number(count.value);
+      const badArea=!Number.isFinite(a)||a<=0,badCount=!/^\d+$/.test(count.value)||!Number.isSafeInteger(n)||n<1;
+      area.setAttribute('aria-invalid',String(badArea));count.setAttribute('aria-invalid',String(badCount));
+      return {area:badArea?NaN:a,count:badCount?NaN:n};
+    });
     const invalid=validateProjectedArea(data);if(invalid){fail(invalid);return}
-    try{const result=calculateProjectedArea(data);error.hidden=true;value.textContent=`${fmtProjectedArea(result.value)} cm²`;detail.textContent=result.detail;metrics.forEach(element=>{const key=element.dataset.projectionMetric;element.textContent=`${fmtProjectedArea(result.metrics[key])} ${key==='squareInches'?'in²':'cm²'}`})}catch(err){fail(err.message)}
+    try{const result=calculateProjectedArea(data);error.hidden=true;value.textContent=`${fmtProjectedArea(result.value)} cm²`;detail.textContent=result.detail;metrics.forEach(element=>{const key=element.dataset.projectionMetric;element.textContent=result.metrics[key]===null?'Varies by group':`${fmtProjectedArea(result.metrics[key])} ${key==='squareInches'?'in²':'cm²'}`});renderGroups(result.groups)}catch(err){fail(err.message)}
   };
   units.addEventListener('change',()=>{
-    if(units.value!==previousUnits){const toImperial=units.value==='imperial';for(const key of ['length','width','diameter','area','runner']){const element=input(key);if(element.value.trim()!==''&&Number.isFinite(Number(element.value))){const divisor=['area','runner'].includes(key)?6.4516:25.4;const converted=toImperial?Number(element.value)/divisor:Number(element.value)*divisor;element.value=String(converted)}}previousUnits=units.value}
+    if(units.value!==previousUnits){
+      const toImperial=units.value==='imperial';
+      const convert=(element,divisor)=>{if(element.value.trim()!==''&&Number.isFinite(Number(element.value))){const converted=toImperial?Number(element.value)/divisor:Number(element.value)*divisor;element.value=String(converted)}};
+      for(const key of ['length','width','diameter','area','runner'])convert(input(key),['area','runner'].includes(key)?6.4516:25.4);
+      for(const area of rows.querySelectorAll('[data-group-area]'))convert(area,6.4516);
+      previousUnits=units.value;
+    }
     configure();calculate();
   });
-  method.addEventListener('change',()=>{configure();calculate()});
+  method.addEventListener('change',()=>{configure();if(family())pending();else calculate()});
+  addGroup.addEventListener('click',()=>{if(rows.children.length>=maxProjectionGroups)return;const row=createGroup();configure();pending();row.querySelector('input').focus()});
+  rows.addEventListener('click',event=>{
+    const button=event.target.closest('[data-projection-remove]');
+    if(!button||rows.children.length<=1)return;
+    const row=button.closest('fieldset'),next=row.nextElementSibling||row.previousElementSibling;
+    row.remove();configure();pending();next.querySelector('input').focus();
+  });
+  form.addEventListener('input',event=>{if(family()&&(rows.contains(event.target)||event.target===input('runner')))pending()});
   form.addEventListener('submit',event=>{event.preventDefault();calculate()});
-  form.addEventListener('reset',()=>setTimeout(()=>{previousUnits='metric';configure();calculate()}));
-  configure();calculate();
+  form.addEventListener('reset',()=>setTimeout(()=>{previousUnits='metric';rows.replaceChildren();createGroup();configure();calculate()}));
+  createGroup();configure();calculate();
 }
 
 function validateDomain(id,v){

@@ -1,5 +1,12 @@
 # PlasticsCalc — Project Handover
 
+## Latest weekly state — 2026-12-08
+
+- **EXISTING-UPGRADE GO — Projected Area mixed CAD cavity groups.** Details: `research/weekly-growth-review-2026-12-08.md`. Start clean canonical main local/cached/actual `4622425906b5d63f76cdf329dafe99a3ce0b51dd`; ls-remote before fetch, 0/0, no pull. Inventory 102 public/101 indexable/63 tools unchanged; Film latest cluster, Projected Area latest existing upgrade. No new URL, cluster or sitemap change.
+- Seven exact reports read-only. GSC Sep7–Dec6 **172 clicks/11,344 impressions/1.5162%/~20.71**; Nov30–Dec6 1,579/12/0.7600%/27.02 vs Nov23–29 1,211/10/0.8258%/30.06. Impressions +30.39%, clicks +20.00%, CTR −0.0658pp, position 3.04 better. Projected58/2882, Scrap9/1419, Parts8/1372, Shot8/386, Runner4/199 rolling; no causal claim. GA4 Nov10–Dec7 27 active/26 new/302 events, Google9 first-user/11 sessions, Bing6/9. Bing pages82 rows 1,828/115, queries860 rows 1,394/118; undated/non-additive.
+- Coverage Sep14–Dec4 same eight discovered; two separate ZIP containers with identical Crawled chart/table/metadata, count **six once**. Six newly supplied, not proven WoW growth; July last-crawl dates. Six checked 200 + Googlebot UA, self-canonical/no noindex, in sitemap/internal links, source match; no reproducible index blocker and no actual URL Inspection. Wall Thickness status unconfirmed. Before 33 live resources source-matched. Priority A absent, Projected89 GO over Scrap69 and Parts67; no Priority C or quantified family-mold intent claim.
+- One existing page; 1–20 mixed verified CAD groups, separate area/count/subtotal, runner added once. 96×2 + 42×1 + 12 = 246 cm². Unit conversion, stale clearing, add/remove/reset; existing rectangle/circle/CAD retained. No CAD upload, process/tonnage recommendation, global layout/headers/footer/robots/sitemap changes. Scoped styles and target finalizer, 31 suites/63 syntax/verifier PASS, 5 valid/14 invalid new fixtures; local 101 pages/338 states/36 groups; runtime deployment pending at initial record.
+
 ## Latest weekly state — 2026-12-01
 
 - **EXISTING-UPGRADE GO — Parts Per Hour theoretical target lot run time.** Details: `research/weekly-growth-review-2026-12-01.md`. Clean canonical main started local/cached/actual `4ae694412be7f8621407edfb7a221bb0ed0cee90`; ls-remote before fetch, 0/0, no pull. No new URL, calculator, cluster, sitemap update; 102 public/101 indexable/63 tools. Film latest cluster, Parts Per Hour latest growth upgrade.

@@ -25,6 +25,6 @@ for(const change of invalid)assert.throws(()=>context.calc({...base,...change}))
 const page=readFileSync('tools/injection-molding/projected-area.html','utf8');
 assert.match(page,/246 cm²/);
 assert.match(page,/area record, not a pressure-balance or machine-selection result/);
-assert.match(js,/Mixed CAD cavity groups<\/option>/);
+assert.match(js,/Mixed CAD groups<\/option>/);
 assert.equal(context.calc({length:120,width:80,cavities:2,runner:12}).value,204);
 console.log(JSON.stringify({status:'passed',arithmetic:cases.length,invalid:invalid.length,legacyDefault:204}));

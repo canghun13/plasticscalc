@@ -26,7 +26,8 @@ for(const [id,registry,inputsKey,mount,expectedDefault,expectedOne]of cases){
  const tool=registry[id],definitions=tool[inputsKey];
  const defaults=Object.fromEntries(definitions.map(([key,,value])=>[key,String(value)]));
  const controls=Object.fromEntries(definitions.map(([key])=>[key,{attributes:{},setAttribute(k,v){this.attributes[k]=v},focus(){this.focused=true}}]));
- const handlers={},form={values:{...defaults},elements:controls,addEventListener(k,fn){handlers[k]=fn},querySelector(s){return s==='[aria-invalid="true"]'?Object.values(controls).find(e=>e.attributes['aria-invalid']==='true'):controls[s.match(/name="([^"]+)"/)?.[1]]}};
+ const handlers={},form={values:{...defaults},elements:controls,addEventListener(k,fn){handlers[k]=fn},querySelectorAll(){return []}, // Blank-field DOM rules: blank-input-dom-tests.mjs
+ querySelector(s){return s==='[aria-invalid="true"]'?Object.values(controls).find(e=>e.attributes['aria-invalid']==='true'):controls[s.match(/name="([^"]+)"/)?.[1]]}};
  const error={hidden:true,textContent:''},number={textContent:''},detail={textContent:''};
  root={dataset:{calculator:id},innerHTML:'',querySelector(s){return ({form,'#calc-error':error,'.form-error':error,'#calc-value':number,'.number':number,'#calc-detail':detail,'.detail':detail})[s]??null},querySelectorAll(){return []}};
  mount();

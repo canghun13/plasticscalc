@@ -33,6 +33,7 @@ const energyTools={
  'machine-energy-upgrade-payback':{n:'Injection Molding Machine Energy Upgrade Payback',i:[['baselineSec','Measured baseline SEC',1.2,'kWh/kg'],['proposedSec','Verified proposed SEC',0.7,'kWh/kg'],['annualMass','Annual comparable molded mass',500000,'kg/year'],['rate','Electricity rate',0.12,'currency/kWh'],['premium','Installed upgrade premium',100000,'currency'],['maintenanceDelta','Added annual maintenance cost',5000,'currency/year']],c:v=>{const r=energyMath.upgrade(v);return{v:r.paybackYears,u:'years simple payback',d:`Avoided electricity ${r.energySaved.toFixed(0)} kWh/year; gross saving ${r.grossSavings.toFixed(2)}/year; net saving ${r.netSavings.toFixed(2)}/year; ten-year net ${r.tenYearNet.toFixed(2)}.`}}},
  'startup-peak-demand':{n:'Injection Molding Startup Peak Demand',i:[['base','Facility load before starts',120,'kW'],['load1','Startup load 1',80,'kW'],['load2','Startup load 2',70,'kW'],['load3','Startup load 3',30,'kW'],['limit','Demand limit or target',250,'kW']],c:v=>{const r=energyMath.demand(v);return{v:r.concurrentPeak,u:'kW concurrent screen',d:`Concurrent margin ${r.concurrentMargin.toFixed(1)} kW; one-at-a-time staged peak ${r.stagedPeak.toFixed(1)} kW with ${r.stagedMargin.toFixed(1)} kW margin. Potential screened peak reduction: ${r.avoidedPeak.toFixed(1)} kW.`}}}
 };
+const energyBlank=scope=>{const blank=[...scope.querySelectorAll('input[type="number"]')].filter(input=>!input.disabled&&!input.closest('[hidden]')&&input.value.trim()==='');scope.querySelectorAll('input[type="number"]').forEach(input=>input.setAttribute('aria-invalid',String(blank.includes(input))));return blank};
 const energyFmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:3}).format(n);
 function mountEnergy(){
  const root=document.querySelector('[data-calculator]'),tool=root&&energyTools[root.dataset.calculator];if(!tool)return;
@@ -48,6 +49,7 @@ function mountEnergy(){
   if(root.dataset.calculator==='startup-peak-demand'&&values.limit<=0)message='Demand limit must be greater than zero.';
   const cavityInput=form.querySelector('[name="cavities"]');
   if(cavityInput){const bad=!Number.isSafeInteger(values.cavities)||values.cavities<1;cavityInput.setAttribute('aria-invalid',String(bad));if(bad){message='Cavities must be a positive whole number.';cavityInput.focus()}}
+  const blank=energyBlank(form);if(blank.length){message='Fill in every field. A blank entry is not treated as zero; type 0 where zero is a valid value.';blank[0].focus();}else if(cavityInput)cavityInput.setAttribute('aria-invalid',String(!Number.isSafeInteger(values.cavities)||values.cavities<1));
   if(message){error.hidden=false;error.textContent=message;number.textContent='Check inputs';detail.textContent='Correct the highlighted measurement basis before using the result.';return;}
   const result=tool.c(values);error.hidden=true;number.textContent=`${energyFmt(result.v)} ${result.u}`;detail.textContent=result.d;
  };

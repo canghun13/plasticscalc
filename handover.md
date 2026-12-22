@@ -1,5 +1,17 @@
 # PlasticsCalc — Project Handover
 
+## Latest state — 2026-12-22 (Claude, session 1)
+
+Ownership changed: Claude now maintains the site from a chat session (owner instruction 2026-12-22). Work happens in small commits; this file is updated and pushed after each one.
+
+### Fix 1 — Blank fields were calculated as zero in the thermal, DFM and energy families
+
+- **Problem (reproduced on production before the fix):** Cooling Water Temperature Rise with Heat load and Inlet temperature left blank showed "0 °C predicted rise, Outlet 0.00 °C" as a normal result. The 2026-10-09 blank-input fix only covered the shared `calculators.js` handler; `thermal-calculators.js`, `dfm-calculators.js` and `energy-calculators.js` still converted `''` with `Number()` (= 0) and the forms use `novalidate`.
+- **Fix:** each of the three files has a small `<family>Blank(scope)` helper that finds visible, enabled number inputs whose raw value is blank, marks them `aria-invalid`, focuses the first one and shows "Fill in every field. A blank entry is not treated as zero; type 0 where zero is a valid value." No result is shown. Explicit `0` keeps its previous meaning; no formula, default, range rule, HTML, CSS or layout changed. Applies to all 14 tools: 6 thermal (incl. Mold Heat Removal per mode and the multi-circuit Cooling Circuit Balance), 4 DFM, 4 energy.
+- Also fixed in the simple thermal tools: an error used to leave the previous result's detail line visible (e.g. "Outlet 34.38 °C …" under "Check inputs"); the detail now reads "No result was calculated."
+- **Tests:** new `blank-input-dom-tests.mjs` mounts every one of the 14 tools in a real DOM (jsdom), blanks each visible field in turn (82 cases), checks the error, the cleared result and `aria-invalid`, checks that explicit 0 is never treated as blank, and checks Reset. It failed on the old code and passes now. jsdom is **not** a site dependency: install it outside the repo (`npm i --prefix ../tooling jsdom`); the suite looks in `../tooling` or `$JSDOM_DIR` and prints SKIP if jsdom is missing. `cavity-input-tests.mjs` fake form got a `querySelectorAll(){return []}` stub so the real energy handler can run; no assertion changed.
+- All 32 `*tests.mjs` suites, `verify.mjs` (102 HTML / 101 indexable / 101 sitemap / 0 issues), `node --check` on all JS/MJS and `git diff --check` pass.
+
 ## Latest weekly state — 2026-12-08
 
 - **EXISTING-UPGRADE GO — Projected Area mixed CAD cavity groups.** Details: `research/weekly-growth-review-2026-12-08.md`. Start clean canonical main local/cached/actual `4622425906b5d63f76cdf329dafe99a3ce0b51dd`; ls-remote before fetch, 0/0, no pull. Inventory 102 public/101 indexable/63 tools unchanged; Film latest cluster, Projected Area latest existing upgrade. No new URL, cluster or sitemap change.

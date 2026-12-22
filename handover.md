@@ -1,5 +1,18 @@
 # PlasticsCalc — Project Handover
 
+## Latest state — 2026-12-22 (Claude, session 2)
+
+### Fix 4 — Guide hub duplicates, missing cooling guides, thermal hub regeneration
+
+- **Guide hub showed the Process validation section three times.** `validation-pages.mjs` guarded its guide-hub insert on the tool-hub URL, which the guide hub never contains, so every run appended another copy. The guard now checks for the section's own heading; the two extra copies were removed from `guides/index.html`.
+- **Three cooling guides were not listed on the guide hub** (turbulent flow, series vs parallel, measurement checklist). `thermal-pages.mjs` now adds a "Mold cooling field guides" section once. All 23 guides are now linked from `/guides/`, and every calculator is linked from at least one hub.
+- **Thermal hub hazard fixed:** `thermal-pages.mjs` now keeps the `data-energy-cluster-link` block when it rewrites `mold-cooling-thermal-control.html`. Running `thermal-pages.mjs` or `validation-pages.mjs` twice now gives no diff. `energy-pages.mjs`, `dfm-pages.mjs`, `extrusion-pages.mjs` and `film-testing-pages.mjs` also give no diff on the current tree.
+- **Still unsafe:** a plain `node phase3-pages.mjs` (without `--only=`) rewrites 15 files including the homepage `index.html` and the sitemap order. Only use `--only=<tool>`.
+
+### Fix 5 — Sub-zero coolant temperatures
+
+- Cooling Water Rise and Cooling Circuit Balance rejected negative inlet/outlet temperatures, which are normal with glycol. `inlet` and `outlet` now accept any value above −273.15 °C and their inputs no longer carry `min="0"`; every other thermal input is still non-negative, and outlet must still be at least inlet. Tested in `blank-input-dom-tests.mjs` (−10 °C inlet at 12 kW / 12 L/min gives a 14.38 °C rise and a 4.38 °C outlet).
+
 ## Latest state — 2026-12-22 (Claude, session 1)
 
 Ownership changed: Claude now maintains the site from a chat session (owner instruction 2026-12-22). Work happens in small commits; this file is updated and pushed after each one.
@@ -567,7 +580,7 @@ See "Latest state" entries at the top of this file (newest first) and §17 for t
 
 ## 15. OPEN ISSUES
 
-- **Thermal hub regeneration hazard:** `thermal-pages.mjs` drops the energy-cluster block from `mold-cooling-thermal-control.html` (details in the 2026-12-22 entry).
+- **`phase3-pages.mjs` without `--only=`** rewrites the homepage and 14 other files; always use `--only=<tool>`.
 - **Cache versions:** some pages load CSS/JS with an old `?v=` query (e.g. `20261001-projection-2`) even after the files changed; the 600 s cache makes this minor.
 - **Long titles:** 15 titles are 66-74 characters only because of the " | PlasticsCalc" suffix; left unchanged on purpose.
 - **Mobile check width:** the cloud browser used by Claude cannot go below 500 px; 390 px checks need another browser.

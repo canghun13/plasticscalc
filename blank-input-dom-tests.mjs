@@ -71,4 +71,20 @@ for(const [file,registry]of families){
   }
 }
 assert.equal(tools,14,`expected 14 thermal, DFM and energy tools, got ${tools}`);
+
+// Coolant temperatures may be below 0 °C (glycol); other thermal inputs stay non-negative.
+{
+  const file='assets/js/thermal-calculators.js',submit=(w,f)=>f.dispatchEvent(new w.Event('submit',{cancelable:true}));
+  let w=mount(file,'cooling-water-rise','thermalTools'),d=w.document,f=d.querySelector('form');
+  f.elements.inlet.value='-10';submit(w,f);
+  assert.equal(errorShown(d),false,'sub-zero inlet rejected');
+  assert.match(resultText(d),/14\.38 °C predicted rise/);assert.match(resultText(d),/Outlet 4\.38 °C/);
+  assert.equal(f.elements.inlet.hasAttribute('min'),false);assert.equal(f.elements.load.getAttribute('min'),'0');
+  f.elements.inlet.value='-300';submit(w,f);assert.ok(errorShown(d),'below absolute zero accepted');
+  f.elements.load.value='-1';f.elements.inlet.value='20';submit(w,f);assert.ok(errorShown(d),'negative heat load accepted');
+  w=mount(file,'cooling-circuit-balance','thermalTools');d=w.document;f=d.querySelector('form');
+  for(const card of d.querySelectorAll('[data-circuit]')){card.querySelector('[data-circuit-key="inlet"]').value='-5';card.querySelector('[data-circuit-key="outlet"]').value='-3'}
+  submit(w,f);assert.equal(errorShown(d),false,'sub-zero circuit temperatures rejected');assert.match(resultText(d),/Median baseline/);
+  d.querySelector('[data-circuit-key="outlet"]').value='-6';submit(w,f);assert.ok(errorShown(d),'outlet below inlet accepted');
+}
 console.log(`blank-input-dom-tests: ${tools} tools, ${cases} blank-field cases PASS`);

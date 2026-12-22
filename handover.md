@@ -24,6 +24,11 @@
 - New `tool-text-tests.mjs`: none of the 70 tool pages contains the four boilerplate sentences.
 - Still generic on Phase 3 pages: the FAQ question "What must be checked after using …?" and the "Related workflow" links (guides index / tools index).
 
+### Fix 8 — llms.txt and guide scripts
+
+- `llms.txt` listed only the injection-molding hub and guides. It now lists every tool hub (including mold cooling, process validation, energy, DFM, extrusion, film testing, materials), the most used calculators, the guide hub and policy pages; every link resolves to a file in the repo.
+- Guide pages loaded `calculators.js` (and on some guides `phase3-calculators.js` / `thermal-calculators.js`) although no guide has a calculator. `guide-pages.mjs` now keeps only `site.js` on the 23 guides and the guide hub, and throws if a guide ever gains a `data-calculator` element.
+
 ## Latest state — 2026-12-22 (Claude, session 1)
 
 Ownership changed: Claude now maintains the site from a chat session (owner instruction 2026-12-22). Work happens in small commits; this file is updated and pushed after each one.
@@ -584,8 +589,7 @@ See "Latest state" entries at the top of this file (newest first) and §17 for t
 
 1. Answers from Codex (questions listed in the 2026-12-22 chat): sources of default values and screen thresholds, the mold-shrinkage convention, the approved-layout reference captures, and the cache-version policy. Record each answer in §16.
 2. Phase 3 calculator pages still share one FAQ question and generic "Related workflow" links; replace them with tool-specific questions and links.
-3. `llms.txt` lists only the injection-molding hub and guides; add the extrusion, film-testing and materials hubs.
-4. Re-check Search Console for the eight "Discovered – currently not indexed" URLs after Google recrawls the deepened pages.
+3. Re-check Search Console for the eight "Discovered – currently not indexed" URLs after Google recrawls the deepened pages.
 
 ---
 

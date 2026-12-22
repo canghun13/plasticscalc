@@ -1,7 +1,37 @@
 # PlasticsCalc
-> Free practical calculators and references for plastics processing, beginning with injection molding.
 
-Primary tools: https://plasticscalc.com/tools/injection-molding/
-Guides: https://plasticscalc.com/guides/
-Engineering disclaimer: https://plasticscalc.com/disclaimer.html
-Contact and feedback policy: https://plasticscalc.com/contact.html
+> Free calculators and field guides for plastics processing engineers, technicians, estimators and students. Injection molding is the main focus, with extrusion and plastic film testing tools. Every calculator page states its formula, units, a worked example and its limits. Results are first-pass engineering estimates, not machine selection, process release or material approval.
+
+## Tool hubs
+
+- [Tool index](https://plasticscalc.com/tools/): all calculators by workflow
+- [Injection molding tools](https://plasticscalc.com/tools/injection-molding/): machine sizing, cycle and output, mold geometry, materials and costing
+- [Mold cooling & thermal control](https://plasticscalc.com/tools/injection-molding/mold-cooling-thermal-control.html): Reynolds number, required flow, heat removal, water temperature rise, chiller size, circuit balance
+- [Process validation & stability](https://plasticscalc.com/tools/injection-molding/process-validation-stability.html): viscosity curve, cavity balance, pressure drop, gate seal, shot weight repeatability
+- [Energy measurement & efficiency](https://plasticscalc.com/tools/injection-molding/injection-molding-energy-efficiency.html): product energy intensity, idle shutdown, upgrade payback, startup peak demand
+- [Part design & DFM](https://plasticscalc.com/tools/injection-molding/injection-molding-part-design-dfm.html): wall thickness, rib, boss and draft/texture screening
+- [Extrusion tools](https://plasticscalc.com/tools/extrusion/): output test, line throughput, screw surface speed, residence time, drawdown ratio, cooling length
+- [Film & flexible packaging tests](https://plasticscalc.com/tools/film-testing/): tensile strength, coefficient of friction, seal strength, haze, dart impact
+- [Materials](https://plasticscalc.com/tools/materials/): choosing density, shrinkage and thermal data for calculations
+
+## Most used calculators
+
+- [Projected Area](https://plasticscalc.com/tools/injection-molding/projected-area.html)
+- [Clamp Tonnage](https://plasticscalc.com/tools/injection-molding/clamp-tonnage.html)
+- [Shot Size](https://plasticscalc.com/tools/injection-molding/shot-size.html)
+- [Cycle Time](https://plasticscalc.com/tools/injection-molding/cycle-time.html)
+- [Cooling Time](https://plasticscalc.com/tools/injection-molding/cooling-time.html)
+- [Parts Per Hour](https://plasticscalc.com/tools/injection-molding/parts-per-hour.html)
+- [Scrap Rate](https://plasticscalc.com/tools/injection-molding/scrap-rate.html)
+- [Runner Volume](https://plasticscalc.com/tools/injection-molding/runner-volume.html)
+
+## Guides
+
+- [Field guides](https://plasticscalc.com/guides/): machine sizing, cycle time, material usage, regrind, cooling circuits, process validation, energy measurement and DFM workflows
+
+## Policies
+
+- [Method](https://plasticscalc.com/about.html)
+- [Engineering disclaimer](https://plasticscalc.com/disclaimer.html)
+- [Privacy](https://plasticscalc.com/privacy.html)
+- [Contact and feedback](https://plasticscalc.com/contact.html)

@@ -63,6 +63,8 @@ for (const [id, name, description, group, formula, input, example, limitation, s
 
 if (onlyTool) {
   if (onlyTool === 'runner-volume') await import('./runner-volume-pages.mjs');
+  (await import('./metadata-pages.mjs')).applyMetadata();
+  (await import('./tool-text-pages.mjs')).applyToolText();
   process.exit(0);
 }
 
@@ -95,3 +97,4 @@ writeFileSync('sitemap.xml', sitemap.replace('</urlset>', `\n${urls}\n</urlset>`
 
 const {applyMetadata}=await import('./metadata-pages.mjs');applyMetadata();
 const {applyGuides}=await import('./guide-pages.mjs');applyGuides();
+const {applyToolText}=await import('./tool-text-pages.mjs');applyToolText();

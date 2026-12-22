@@ -13,6 +13,17 @@
 
 - Cooling Water Rise and Cooling Circuit Balance rejected negative inlet/outlet temperatures, which are normal with glycol. `inlet` and `outlet` now accept any value above −273.15 °C and their inputs no longer carry `min="0"`; every other thermal input is still non-negative, and outlet must still be at least inlet. Tested in `blank-input-dom-tests.mjs` (−10 °C inlet at 12 kW / 12 L/min gives a 14.38 °C rise and a 4.38 °C outlet).
 
+### Fix 6 — Three validation guides deepened
+
+- Scientific Molding Validation Workflow, Cavity Balance & Shot Weight Measurement, and Gate Seal & Pressure Drop Study Setup (~230 words each) now carry worked examples from the validation calculators' own defaults (viscosity index 150/135/125 MPa·s, 2.0% cavity imbalance, 33 MPa gate step, 3 s gate-seal plateau, 0.11% shot CV), setup checklists and FAQs, through the same `guide-depth.mjs` / `guide-pages.mjs` mechanism (now 15 guides). Running `validation-pages.mjs` keeps them.
+
+### Fix 7 — Boilerplate replaced on 28 calculator pages
+
+- 11 core calculators said "This first release uses the displayed engineering units rather than a unit-switcher." under Inputs and units; 17 Phase 3 calculators shared one generic inputs paragraph plus generic "What the result supports" and "Sanity check" cards. New `tool-text-pages.mjs` writes tool-specific text for each (inputs with units and sources; what the result is for; a sanity check with a worked number reproduced from the calculator). It replaces only the exact generic sentences and is idempotent.
+- Hooked into `build-pages.mjs` (after `applyGuides`, before shot-mass/scrap) and into `phase3-pages.mjs`, including the `--only=` path, which previously exited before any finalizer ran: `--only=sprue-volume` used to restore the old description. `metadata-pages.mjs` now also runs on that path.
+- New `tool-text-tests.mjs`: none of the 70 tool pages contains the four boilerplate sentences.
+- Still generic on Phase 3 pages: the FAQ question "What must be checked after using …?" and the "Related workflow" links (guides index / tools index).
+
 ## Latest state — 2026-12-22 (Claude, session 1)
 
 Ownership changed: Claude now maintains the site from a chat session (owner instruction 2026-12-22). Work happens in small commits; this file is updated and pushed after each one.
@@ -572,7 +583,7 @@ See "Latest state" entries at the top of this file (newest first) and §17 for t
 ## 14. NEXT ACTIONS
 
 1. Answers from Codex (questions listed in the 2026-12-22 chat): sources of default values and screen thresholds, the mold-shrinkage convention, the approved-layout reference captures, and the cache-version policy. Record each answer in §16.
-2. Remaining thin pages: the three validation guides (~230 words) and the Phase 3 calculator pages that still carry generic "Use controlled records, CAD, measured production data…" input text.
+2. Phase 3 calculator pages still share one FAQ question and generic "Related workflow" links; replace them with tool-specific questions and links.
 3. `llms.txt` lists only the injection-molding hub and guides; add the extrusion, film-testing and materials hubs.
 4. Re-check Search Console for the eight "Discovered – currently not indexed" URLs after Google recrawls the deepened pages.
 

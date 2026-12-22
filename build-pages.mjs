@@ -50,5 +50,6 @@ await import('./runner-volume-pages.mjs');
 // every finalizer that edits their target pages; shot-mass and scrap must stay last (tests).
 const {applyMetadata}=await import('./metadata-pages.mjs');applyMetadata();
 const {applyGuides}=await import('./guide-pages.mjs');applyGuides();
+const {applyToolText}=await import('./tool-text-pages.mjs');applyToolText();
 await import('./shot-mass-pages.mjs');
 await import('./scrap-rate-pages.mjs');

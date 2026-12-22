@@ -1,4 +1,4 @@
-// Worked examples, checklists, mistakes and FAQs for the twelve short field guides.
+// Worked examples, checklists, mistakes and FAQs for the fifteen short field guides.
 // Every number below is reproduced by the linked PlasticsCalc calculator with the
 // stated inputs; illustrative inputs are labelled as such and are not defaults.
 // Inserted by guide-pages.mjs between <!-- guide-depth --> markers.
@@ -292,5 +292,75 @@ export const guideDepth={
 </ol>
 <h2>FAQ</h2>
 <h3>How often should circuits be measured?</h3>
-<p>At mold qualification, after maintenance, and whenever cycle time, dimensions or surface quality drift. A dated baseline makes later changes visible.</p>`
+<p>At mold qualification, after maintenance, and whenever cycle time, dimensions or surface quality drift. A dated baseline makes later changes visible.</p>`,
+'scientific-molding-validation-workflow':`
+<h2>Worked example: one study sequence with the PlasticsCalc tools</h2>
+<ol>
+<li><strong>Viscosity curve.</strong> Fill times of 2, 1.5 and 1 s at plastic pressures of 75, 90 and 125 MPa give relative viscosity indices of 150, 135 and 125 MPa·s. The curve is still falling at 1 s, so the flatter region is at or beyond the fastest tested speed (${t('molding-viscosity-curve','Relative Viscosity Curve')}).</li>
+<li><strong>Cavity balance.</strong> Four cavities at 10.1, 9.9, 10.0 and 10.0 g, filled only (no hold), give a max-to-min imbalance of 2.0% (${t('cavity-weight-balance','Cavity Weight Balance')}).</li>
+<li><strong>Pressure drop.</strong> Cumulative pressures of 15, 45, 78 and 110 MPa (air shot, through runner, through gate, fill-only part) put the largest single step, 33 MPa, at the gate (${t('pressure-drop-study','Pressure Drop Study')}).</li>
+<li><strong>Gate seal.</strong> Part weights of 10.00, 10.50, 10.68, 10.70 and 10.71 g at 0-4 s hold change by less than 0.2% from 3 s onward, so 3 s is the first screened plateau (${t('gate-seal-study','Gate Seal Study')}).</li>
+<li><strong>Repeatability.</strong> Five consecutive shots of 10.02, 10.01, 10.03, 10.00 and 10.02 g have a mean of 10.016 g, a sample standard deviation of 0.0114 g and a CV of 0.11% (${t('shot-weight-repeatability','Shot Weight Repeatability')}).</li>
+</ol>
+<p>Each number answers one question. None of them is a release criterion on its own; the approved protocol, dimensions and functional checks decide.</p>
+<h2>Order matters</h2>
+<ul>
+<li>Fix the fill speed first, because balance and pressure results change with it.</li>
+<li>Study balance and pressure drop with fill only, so hold pressure does not hide differences.</li>
+<li>Run the gate-seal study at the chosen fill speed and hold pressure.</li>
+<li>Measure repeatability last, on the settled process, in production order.</li>
+</ul>
+<h2>Record for every study</h2>
+<ul>
+<li>Machine, mold, material lot, drying record and the time the process had to stabilize.</li>
+<li>Which value was changed and which were held constant.</li>
+<li>Whether pressure is plastic (melt) pressure or hydraulic pressure, and the intensification ratio used.</li>
+<li>Scale resolution and whether the runner was included in weights.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Why use relative viscosity instead of real viscosity?</h3>
+<p>Pressure × fill time is proportional to viscosity for one mold and material, which is enough to find where viscosity stops changing quickly. It is not comparable between molds or with data-sheet viscosity.</p>`,
+
+'cavity-balance-and-shot-weight-measurement':`
+<h2>Worked example: balance and repeatability from the same scale</h2>
+<p><strong>Balance.</strong> Four cavities from one fill-only shot weigh 10.1, 9.9, 10.0 and 10.0 g. The mean is 10.0 g, the spread 0.2 g and the max-to-min imbalance 2.0% (${t('cavity-weight-balance','Cavity Weight Balance')}). Cavity 1 is 1% heavy and cavity 2 is 1% light.</p>
+<p><strong>Repeatability.</strong> Five consecutive full shots weigh 10.02, 10.01, 10.03, 10.00 and 10.02 g: range 0.03 g, sample standard deviation 0.0114 g and CV 0.11% (${t('shot-weight-repeatability','Shot Weight Repeatability')}).</p>
+<h2>Is the scale good enough?</h2>
+<p>The scale must resolve differences much smaller than the spread you want to see. A 0.01 g scale shows the 0.2 g cavity spread above in 20 steps, which is usable. The same scale shows the 0.03 g repeatability range in only 3 steps, so a 0.001 g scale is the better choice for repeatability on parts of this size.</p>
+<h2>Measurement procedure</h2>
+<ol>
+<li>Let the process stabilize and note the cycle count when sampling starts.</li>
+<li>For balance, switch to fill only (no hold) at the chosen fill speed, so the hold phase does not pack out the light cavities.</li>
+<li>Keep parts separated by cavity number, cut runners off the same way every time, and weigh after the same cooling interval.</li>
+<li>Weigh several shots per cavity, not one, and use the cavity means.</li>
+<li>For repeatability, weigh consecutive shots in production order at the normal process.</li>
+</ol>
+<h2>Reading the results</h2>
+<ul>
+<li>A cavity that is light in every shot points to the mold or runner layout.</li>
+<li>Cavities that swap places from shot to shot point to process variation, not layout.</li>
+<li>A rising or falling trend in repeatability data points to temperature drift or material change; look at the sequence, not only the CV.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What imbalance is acceptable?</h3>
+<p>There is no universal limit. Your validation protocol or customer requirement sets it, usually together with dimensional results from the same cavities.</p>`,
+
+'gate-seal-and-pressure-drop-study-setup':`
+<h2>Worked example: gate seal</h2>
+<p>Hold time is increased in 1 s steps while everything else stays fixed. Part weights are 10.00, 10.50, 10.68, 10.70 and 10.71 g at 0, 1, 2, 3 and 4 s. The step changes are 5.0%, 1.7%, 0.19% and 0.09%. With a 0.2% threshold met on two consecutive steps, the first screened plateau is at 3 s (${t('gate-seal-study','Gate Seal Study')}). Many molders then add a small margin to the hold time; record the margin you chose and why.</p>
+<h2>Worked example: pressure drop</h2>
+<p>Peak plastic pressure is recorded for an air shot, then for short shots that end in the runner, after the gate and at the end of fill: 15, 45, 78 and 110 MPa. The steps are 15 MPa at the nozzle, 30 MPa through sprue and runner, 33 MPa through the gate and 32 MPa to fill the part (${t('pressure-drop-study','Pressure Drop Study')}). The gate is the largest single loss, so gate size is the first place to look if the process is pressure-limited.</p>
+<h2>Setup checklist</h2>
+<ul>
+<li>Use the fill speed chosen from the viscosity curve and keep it fixed.</li>
+<li>Read plastic pressure, or convert hydraulic pressure with the machine's intensification ratio, and state which one you recorded.</li>
+<li>For gate seal, weigh parts without the runner, and keep cooling time long enough that the part is not still packing at ejection.</li>
+<li>For pressure drop, make the short shots by reducing shot size or transfer position, not by lowering fill speed.</li>
+<li>Repeat each step on several shots and use the mean.</li>
+</ul>
+<h2>Compare the total with the machine</h2>
+<p>If the fill-only pressure is close to the machine's maximum plastic pressure, the process has no margin left to respond to a viscosity change. Record the available pressure next to the study result.</p>
+<h2>FAQ</h2>
+<h3>Why does part weight stop rising?</h3>
+<p>Once the gate freezes, no more melt can enter the cavity, so extra hold time adds no mass. The plateau marks that point for this gate, material and temperature.</p>`
 };

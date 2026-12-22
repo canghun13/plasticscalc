@@ -34,6 +34,10 @@
 - The 17 Phase 3 calculators shared one FAQ question and the same two "Related workflow" links. `tool-text-pages.mjs` (`toolExtra`) now adds one tool-specific FAQ per page (e.g. "Should the runner volume be included?" on Fill Time) and replaces the generic links with three related calculators, the most relevant guide and the guide hub.
 - **Found and fixed:** `phase3-pages.mjs --only=fill-time` dropped the "Next: validate the measured process" block that `validation-pages.mjs` adds, and `--only=machine-cost-per-part` would drop the energy block that `energy-pages.mjs` adds. The `--only` path now re-runs the owning generator for those two pages. `--only` for fill-time, machine-cost-per-part, platen-fit and runner-weight followed by the full finalizer chain produces no diff.
 
+### Session 2 production check
+
+After `6368bfa` deployed (1280 px): `/guides/` shows each section once, including the new Mold cooling field guides; Cooling Water Rise with a −10 °C inlet shows a 14.38 °C rise and a 4.38 °C outlet; Fill Time shows the new inputs, sanity, FAQ and related links and keeps the "Next: validate the measured process" block. `index.html` and all CSS are still unchanged since `c699858`. Session 2 commits: `c0640f8`, `1ff9bf8`, `85fc2a5`, `6368bfa`, and this entry.
+
 ## Latest state — 2026-12-22 (Claude, session 1)
 
 Ownership changed: Claude now maintains the site from a chat session (owner instruction 2026-12-22). Work happens in small commits; this file is updated and pushed after each one.

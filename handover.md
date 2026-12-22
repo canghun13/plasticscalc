@@ -32,6 +32,11 @@ Ownership changed: Claude now maintains the site from a chat session (owner inst
 - **Thermal calculators:** `thermal-pages.mjs` now has a `thermalDetail` map with tool-specific "Inputs and units", "What the result supports", "Sanity check", "Important limitation", "Next calculation" and two FAQs per tool, all consistent with the code (e.g. the balance screen thresholds 80% / 135% / ±30% are the ones in `thermal-calculators.js`). Highest remaining pairwise overlap on the site is 0.49 (Tools hub vs Injection Molding hub); no thermal pair is above 0.37.
 - **Known generator hazard (pre-existing, not fixed):** running `thermal-pages.mjs` rewrites `tools/injection-molding/mold-cooling-thermal-control.html` without the "Keep thermal load and electrical energy separate" block that `energy-pages.mjs` adds. For this change the hub was restored from git and only the Circuit Balance card text was updated. After any future `thermal-pages.mjs` run, restore that block (or run `energy-pages.mjs` after checking its diff).
 - New `guide-depth-tests.mjs` (12 depth blocks, ≥400 words, FAQ, uniform breadcrumbs). All 34 suites, `verify.mjs` and syntax checks pass.
+- **Production check (2026-12-22, after `5eccb3d`):** live Scrap and Regrind Planning (500 px) and How to Size an Injection Molding Machine (1280 px) show the Field guides breadcrumb, worked examples, lists and FAQ with no layout change; live Cooling Reynolds (1280 px) shows the new tool-specific cards and FAQ, default result 21,135.95 Re. `index.html` and all CSS are unchanged since `c699858`, so the owner badge block was not touched.
+
+### Session 1 commits
+
+`b91e8af` blank-field fix · `e89c73c` search descriptions · `5eccb3d` guide/thermal depth + finalizer order fix · `e359fd5` handover §12-15 and README · this closing entry.
 
 ## Latest weekly state — 2026-12-08
 

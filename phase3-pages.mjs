@@ -68,6 +68,7 @@ if (onlyTool) {
   if (onlyTool === 'machine-cost-per-part') await import('./energy-pages.mjs');
   (await import('./metadata-pages.mjs')).applyMetadata();
   (await import('./tool-text-pages.mjs')).applyToolText();
+  (await import('./growth-pages.mjs')).applyGrowthLinks();
   process.exit(0);
 }
 
@@ -107,3 +108,4 @@ await import('./film-testing-pages.mjs');
 const {applyMetadata}=await import('./metadata-pages.mjs');applyMetadata();
 const {applyGuides}=await import('./guide-pages.mjs');applyGuides();
 const {applyToolText}=await import('./tool-text-pages.mjs');applyToolText();
+(await import('./growth-pages.mjs')).applyGrowthLinks();

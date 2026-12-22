@@ -11,9 +11,10 @@ const registryFiles = {
   energyTools: 'assets/js/energy-calculators.js',
   dfmTools: 'assets/js/dfm-calculators.js',
   extrusionTools: 'assets/js/extrusion-calculators.js',
-  filmTestingTools: 'assets/js/film-testing-calculators.js'
+  filmTestingTools: 'assets/js/film-testing-calculators.js',
+  growthTools: 'assets/js/growth-calculators.js'
 };
-const source = `${readFileSync(registryFiles.tools, 'utf8')}\n${readFileSync(registryFiles.phase3Tools, 'utf8')}\n${readFileSync(registryFiles.thermalTools, 'utf8')}\n${readFileSync(registryFiles.validationTools, 'utf8')}\n${readFileSync(registryFiles.energyTools, 'utf8')}\n${readFileSync(registryFiles.dfmTools, 'utf8')}\n${readFileSync(registryFiles.extrusionTools, 'utf8')}\n${readFileSync(registryFiles.filmTestingTools, 'utf8')}\nglobalThis.__tools = tools; globalThis.__phase3Tools = phase3Tools; globalThis.__thermalTools = thermalTools; globalThis.__validationTools = validationTools; globalThis.__energyTools = energyTools; globalThis.__dfmTools = dfmTools; globalThis.__extrusionTools = extrusionTools; globalThis.__filmTestingTools = filmTestingTools;`;
+const source = `${readFileSync(registryFiles.tools, 'utf8')}\n${readFileSync(registryFiles.phase3Tools, 'utf8')}\n${readFileSync(registryFiles.thermalTools, 'utf8')}\n${readFileSync(registryFiles.validationTools, 'utf8')}\n${readFileSync(registryFiles.energyTools, 'utf8')}\n${readFileSync(registryFiles.dfmTools, 'utf8')}\n${readFileSync(registryFiles.extrusionTools, 'utf8')}\n${readFileSync(registryFiles.filmTestingTools, 'utf8')}\n${readFileSync(registryFiles.growthTools, 'utf8')}\nglobalThis.__tools = tools; globalThis.__phase3Tools = phase3Tools; globalThis.__thermalTools = thermalTools; globalThis.__validationTools = validationTools; globalThis.__energyTools = energyTools; globalThis.__dfmTools = dfmTools; globalThis.__extrusionTools = extrusionTools; globalThis.__filmTestingTools = filmTestingTools; globalThis.__growthTools = growthTools;`;
 const context = { document: { addEventListener() {}, querySelector() { return null; } }, Intl };
 vm.createContext(context);
 vm.runInContext(source, context);
@@ -26,7 +27,8 @@ const registries = [
   { name: 'energyTools', entries: context.__energyTools, script: '/assets/js/energy-calculators.js', inputs: 'i', calculate: 'c', value: 'v', unit: 'u' },
   { name: 'dfmTools', entries: context.__dfmTools, script: '/assets/js/dfm-calculators.js', inputs: 'i', calculate: 'c', value: 'v', unit: 'u' },
   { name: 'extrusionTools', entries: context.__extrusionTools, script: '/assets/js/extrusion-calculators.js', inputs: 'i', calculate: 'c', value: 'v', unit: 'u' },
-  { name: 'filmTestingTools', entries: context.__filmTestingTools, script: '/assets/js/film-testing-calculators.js', inputs: 'i', calculate: 'c', value: 'v', unit: 'u' }
+  { name: 'filmTestingTools', entries: context.__filmTestingTools, script: '/assets/js/film-testing-calculators.js', inputs: 'i', calculate: 'c', value: 'v', unit: 'u' },
+  { name: 'growthTools', entries: context.__growthTools, script: '/assets/js/growth-calculators.js', inputs: 'i', calculate: 'c', value: 'v', unit: 'u' }
 ];
 const registryById = new Map();
 for (const registry of registries) {
@@ -40,7 +42,7 @@ const calculatorPages = calculatorDirectories.flatMap(directory => readdirSync(d
   .filter(file => file.endsWith('.html') && readFileSync(join(directory,file),'utf8').includes('data-calculator='))
   .map(file => ({directory,file})))
   .sort((a,b)=>`${a.directory}/${a.file}`.localeCompare(`${b.directory}/${b.file}`));
-if (calculatorPages.length !== 63) throw Error(`Expected 63 calculator pages, found ${calculatorPages.length}`);
+if (calculatorPages.length !== 70) throw Error(`Expected 70 calculator pages, found ${calculatorPages.length}`);
 
 const format = value => new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);
 const workedExampleFailures = [];

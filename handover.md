@@ -1,5 +1,14 @@
 # PlasticsCalc — Project Handover
 
+## Latest state — 2026-12-22 (Claude, weekly growth review)
+
+- **Decision: EXPANSION GO — seven tools, two upgrades.** Evidence, scores and SERP notes: `research/weekly-growth-review-2026-12-22.md`.
+- **New:** `injection-molding-part-cost`, `injection-molding-purge-cost`, `gate-size-shear-rate`, `shot-size-press-transfer`, `injection-mold-weight`, `hot-runner-residence-time` (injection molding) and `extrusion-cost-per-meter` (extrusion). Code: `assets/js/growth-calculators.js`, `assets/css/growth.css`, `growth-pages.mjs`, `growth-calculator-tests.mjs`.
+- **Upgraded:** Clamp Tonnage takes in²/cm² and psi/bar/MPa and shows US tons, tonnes and kN (same URL, title and H1; default still 220 US tons; opt-in with `data-clamp-workflow="units"`). Cooling Time has a wall-thickness table and two long-tail questions.
+- **Reopened on purpose:** Purge/Changeover and Runner/Gate Flow were excluded on 2026-08-26 for lack of search evidence. The 2026-12-22 Search Console export now shows 225 impressions for "mold purging calculator" and 94 for gate-size queries.
+- **Duplicate boundaries:** Part Cost sums the existing cost tools and links to them; Shot Size Converter compares two screws, Screw Stroke stays the single-screw volume tool; Hot Runner adds manifold melt, Residence Time stays barrel only; Extrusion Cost starts where Line Throughput ends.
+- Example numbers in page text are computed by `growth-pages.mjs` from the calculator code. Change a default in the JS and re-run the script.
+
 ## Latest state — 2026-12-22 (Claude, session 3)
 
 ### Fix 10 — Draft checker accepted too little draft between 25 and 50 mm
@@ -593,7 +602,7 @@ At the end of every work session:
 ## 12. CURRENT STATUS (rewritten 2026-12-22; the original project-start text is in git history)
 
 - **Live:** https://plasticscalc.com, served by GitHub Pages from `main` (no workflow file; the built-in Pages build deploys each push). DNS via Cloudflare, `www` redirects to the apex.
-- **Inventory:** 102 HTML files, 101 indexable and in `sitemap.xml` (404 is `noindex,follow`). 63 calculators (52 injection molding, 6 extrusion, 5 film testing), 11 hub/index pages, 23 guides, About/Contact/Privacy/Disclaimer, homepage.
+- **Inventory:** 109 HTML files, 108 indexable and in `sitemap.xml` (404 is `noindex,follow`). 70 calculators (58 injection molding, 7 extrusion, 5 film testing), 11 hub/index pages, 23 guides, About/Contact/Privacy/Disclaimer, homepage.
 - **Analytics:** GA4 `G-4HCMML5ENX`, loaded only after the visitor accepts analytics (`assets/js/site.js`). No ads yet; no `ads.txt`.
 - **Maintainer:** Claude (from 2026-12-22), working from a chat session; earlier work by Codex.
 - **Owner-managed area:** the directory-badge block after `</footer>` on the homepage. Never edit, move or regenerate it.
@@ -603,7 +612,7 @@ At the end of every work session:
 
 - Pages are static HTML committed to the repo. Several Node scripts generate them; there is no build step on deploy.
 - `build-pages.mjs` is the original full-site generator. It is blocked by default (`--rebuild-everything` overrides; do not use it): later generators and finalizers have changed pages it does not know about. Its tail lists finalizers in the order they must run.
-- Cluster generators run standalone and rewrite only their own pages: `phase3-pages.mjs` (supports `--only=<tool>`), `thermal-pages.mjs`, `validation-pages.mjs`, `energy-pages.mjs`, `dfm-pages.mjs`, `extrusion-pages.mjs`, `film-testing-pages.mjs`. Check `git diff` after running one; see the thermal hub hazard in the 2026-12-22 entry.
+- Cluster generators run standalone and rewrite only their own pages: `phase3-pages.mjs` (supports `--only=<tool>`), `thermal-pages.mjs`, `validation-pages.mjs`, `energy-pages.mjs`, `dfm-pages.mjs`, `extrusion-pages.mjs`, `film-testing-pages.mjs`, `growth-pages.mjs` (cost, changeover, tooling; also owns every `data-growth-link` block and the unit-aware Clamp Tonnage mount). Check `git diff` after running one; see the thermal hub hazard in the 2026-12-22 entry.
 - Target-only finalizers patch single pages idempotently: `parts-per-hour-pages.mjs`, `projected-area-pages.mjs`, `runner-volume-pages.mjs`, `metadata-pages.mjs`, `guide-pages.mjs`, `shot-mass-pages.mjs`, `scrap-rate-pages.mjs` (last).
 - To change a page, change its generator or finalizer **and** the committed HTML, then run the relevant script twice and confirm the second run gives no diff.
 
@@ -621,7 +630,9 @@ See "Latest state" entries at the top of this file (newest first) and §17 for t
 
 ## 14. NEXT ACTIONS
 
-1. Re-check Search Console for the eight "Discovered – currently not indexed" URLs after Google recrawls the deepened pages.
+1. Next weekly review: check the seven 2026-12-22 pages for first impressions and compare Clamp Tonnage (362 impressions, position 37.5) and Cooling Time (1,056, 34.1) with this baseline.
+2. Re-check the eight discovered and eight crawled URLs after recrawl; all eight crawled pages were deepened on 2026-12-22, so do not edit them again before Google revisits them.
+3. Backlog with first-party signals but no page yet: resin dryer hopper size and drying time; scrap rate from kilograms only; screw rpm from surface speed for injection units. Build when a second export repeats the signal.
 
 ---
 

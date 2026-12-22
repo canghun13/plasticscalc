@@ -195,6 +195,7 @@ function mountCalculator(){
   const tool=tools[root.dataset.calculator];
   if(!tool)return;
   if(root.dataset.calculator==='projected-area'){mountProjectedArea(root);return}
+  if(root.dataset.clampWorkflow==='units')return; // Mounted by growth-calculators.js.
   if(root.dataset.scrapWorkflow==='runs'){mountScrapRate(root);return}
   const isPartsPerHour=root.dataset.calculator==='parts-per-hour';
   const hasPartsLot=isPartsPerHour&&root.dataset.partsWorkflow==='lot';

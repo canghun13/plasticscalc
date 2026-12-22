@@ -125,3 +125,4 @@ for(const path of ['tools/extrusion/index.html',...tools.map(tool=>`tools/extrus
   if(!sitemap.includes(`<loc>${url}</loc>`)) sitemap=sitemap.replace('</urlset>',`  <url><loc>${url}</loc></url>\n</urlset>`);
 }
 writeFileSync('sitemap.xml',sitemap);
+(await import('./growth-pages.mjs')).applyGrowthLinks();

@@ -22,7 +22,7 @@ const checks = [
   ['dfm calculator mount', dfmJs.includes('function mountDfm') && dfmJs.includes('calc-workstation')],
   ['extrusion calculator mount', extrusionJs.includes('function mountExtrusion') && extrusionJs.includes('calc-workstation')],
   ['film testing calculator mount', filmTestingJs.includes('function mountFilmTesting') && filmTestingJs.includes('calc-workstation')],
-  ['all calculator pages', calculatorPages.length === 63]
+  ['all calculator pages', calculatorPages.length === 70]
 ];
 const failed = checks.filter(([, passed]) => !passed).map(([name]) => name);
 console.log(JSON.stringify({ calculatorPages: calculatorPages.length, status: failed.length ? 'failed' : 'passed', checks: checks.map(([name]) => name), failed }));

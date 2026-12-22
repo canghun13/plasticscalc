@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 // only <meta name="description"> and og:description are replaced. Idempotent.
 // Called at the end of build-pages.mjs, phase3-pages.mjs and thermal-pages.mjs.
 export const metaDescriptions={
+ 'tools/injection-molding/clamp-tonnage.html':'Calculate injection molding clamp force in US tons, metric tonnes and kN from projected area in in² or cm² and cavity pressure in psi, bar or MPa.',
  'tools/injection-molding/cavity-count.html':'Find the minimum number of mold cavities needed to meet annual part demand from cycle time, available machine hours and planned uptime.',
  'tools/injection-molding/cooling-time.html':'Estimate injection molding cooling time from wall thickness, thermal diffusivity, and melt, mold and ejection temperatures with the flat-wall equation.',
  'tools/injection-molding/cycle-time.html':'Add fill, pack/hold, cooling and mold open-eject-close times into a total injection molding cycle time and see what share of the cycle is cooling.',

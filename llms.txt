@@ -14,6 +14,16 @@
 - [Film & flexible packaging tests](https://plasticscalc.com/tools/film-testing/): tensile strength, coefficient of friction, seal strength, haze, dart impact
 - [Materials](https://plasticscalc.com/tools/materials/): choosing density, shrinkage and thermal data for calculations
 
+## Cost, changeover and tooling calculators
+
+- [Injection Molding Part Cost](https://plasticscalc.com/tools/injection-molding/injection-molding-part-cost.html): full unit-cost breakdown, price at margin, cost by volume
+- [Purge Cost](https://plasticscalc.com/tools/injection-molding/injection-molding-purge-cost.html): two purging methods compared per color change and per year
+- [Shot Size Converter](https://plasticscalc.com/tools/injection-molding/shot-size-press-transfer.html): grams or ounces to inches or mm, press-to-press transfer
+- [Gate Size](https://plasticscalc.com/tools/injection-molding/gate-size-shear-rate.html): gate shear rate, smallest gate, fastest fill
+- [Mold Weight](https://plasticscalc.com/tools/injection-molding/injection-mold-weight.html): kg and lb from outside size
+- [Hot Runner Volume and Residence Time](https://plasticscalc.com/tools/injection-molding/hot-runner-residence-time.html)
+- [Extrusion Cost Per Meter](https://plasticscalc.com/tools/extrusion/extrusion-cost-per-meter.html): per meter, foot and kg with setup
+
 ## Most used calculators
 
 - [Projected Area](https://plasticscalc.com/tools/injection-molding/projected-area.html)

@@ -30,7 +30,7 @@ for(const [id,tool] of Object.entries(tools)){
   const defaults=Object.fromEntries(tool.i.map(([key,,value])=>[key,value]));
   const result=tool.c(defaults);finite(result.v,`${id} default`);if(!result.u||!result.d)throw Error(`${id}: incomplete result`);
 }
-const pages=readdirSync('tools/extrusion').filter(file=>file.endsWith('.html')&&file!=='index.html');
+const pages=readdirSync('tools/extrusion').filter(file=>file.endsWith('.html')&&!['index.html','extrusion-cost-per-meter.html'].includes(file)); // Cost page: growth-calculator-tests.mjs
 if(pages.length!==6)throw Error(`Expected 6 extrusion tool pages, found ${pages.length}`);
 for(const file of pages){const html=readFileSync(`tools/extrusion/${file}`,'utf8');const id=html.match(/data-calculator="([^"]+)"/)?.[1];if(!tools[id])throw Error(`${file}: missing registry`);for(const snippet of ['Formula and method','Inputs and units','Worked example','When to use it','How to interpret the result','Assumptions and limitations','Validation guidance','FAQ','Sources'])if(!html.includes(snippet))throw Error(`${file}: missing ${snippet}`)}
 console.log(JSON.stringify({tools:Object.keys(tools).length,independentFixtures:18,pageChecks:pages.length,status:'passed'}));

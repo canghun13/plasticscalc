@@ -92,3 +92,5 @@ const retiredPaths = new Set(['/tools/injection-molding/injection-rate.html']);
 const sitemap = readFileSync('sitemap.xml', 'utf8').replace(/\s*<url><loc>([^<]+)<\/loc><\/url>/g, (entry, url) => phase3Paths.has(url.replace(D, '')) || retiredPaths.has(url.replace(D, '')) ? '' : entry);
 const urls = [...phase3Paths].map(path => `  <url><loc>${D}${path}</loc></url>`).join('\n');
 writeFileSync('sitemap.xml', sitemap.replace('</urlset>', `\n${urls}\n</urlset>`));
+
+const {applyMetadata}=await import('./metadata-pages.mjs');applyMetadata();

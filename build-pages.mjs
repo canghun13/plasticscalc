@@ -47,4 +47,6 @@ await import('./parts-per-hour-pages.mjs');
 await import('./projected-area-pages.mjs');
 await import('./runner-volume-pages.mjs');
 await import('./shot-mass-pages.mjs');
+// Head-only description overrides; the Scrap finalizer below rewrites body content only.
+const {applyMetadata}=await import('./metadata-pages.mjs');applyMetadata();
 await import('./scrap-rate-pages.mjs');

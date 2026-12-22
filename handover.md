@@ -1,5 +1,30 @@
 # PlasticsCalc — Project Handover
 
+## Latest state — 2026-12-22 (Claude, session 3)
+
+### Fix 10 — Draft checker accepted too little draft between 25 and 50 mm
+
+- The tool used 1° for every depth up to 50 mm, but its cited source (Protolabs) gives 1° per 25 mm of depth. A 40 mm feature with 1° draft was reported as meeting the screen. The depth reference is now 1° to 25 mm, 2° to 50 mm, 3° to 101 mm; the default example (2°, 30 mm) now gives a 0° margin instead of 1°. Tests cover 25, 25.1, 50 and 50.1 mm.
+- Boss checker default was not buildable (8 mm OD with 1.5 mm walls leaves a 5 mm bore for a 4 mm fastener). Default is now a 3 mm fastener and 6 mm OD. No boss threshold changed.
+
+### Fix 11 — Default values now state their basis on the page
+
+- Cooling Time 0.12 mm²/s and Mold Heat Removal 450 kJ/kg have no source in the repository; both pages now say the default is an example. Cooling Time quotes Covestro's effective 0.08 mm²/s for ABS (default result 21.42 s instead of 14.28 s). Defaults themselves are unchanged. The Cycle Time guide no longer concludes from 0.12 alone that 18 s is reasonable.
+- Clamp Tonnage: 4,000 psi is labelled as the low end of the 4,000-8,000 psi average quoted by Plastics Technology.
+- Mold Shrinkage: cites ISO 294-4 for dividing by (1 - S).
+- Rib and Boss pages gained SolidWorks and Stratasys references.
+
+### Fix 12 — Generators can no longer damage the homepage
+
+- `build-pages.mjs` exits with an error unless `--rebuild-everything` is passed.
+- A plain `node phase3-pages.mjs` is now safe and idempotent: hub blocks are added only when missing, the sitemap is only appended to, and the generators that own extra blocks run afterwards. All generators run in sequence give no diff.
+- `generator-safety-tests.mjs` checks the block, the owner badge block SHA-256 and sitemap dates.
+
+### Fix 13 — Mobile and sitemap
+
+- 390 px and 320 px are now checked with the workspace's own Chrome (Playwright, `/usr/bin/google-chrome`): 102 pages at both widths, and all 63 calculators at 390 px with default, blank and very large values. No overflow, clipping, small controls or invalid text. One defect found and fixed: the two mode labels on Mold Heat Removal overflowed because the radio inputs inherited full text-field width (page-scoped CSS only).
+- `sitemap.xml` has `<lastmod>` from each page's last commit. Run `node sitemap-dates.mjs` after editing pages and before committing.
+
 ## Latest state — 2026-12-22 (Claude, session 2)
 
 ### Fix 4 — Guide hub duplicates, missing cooling guides, thermal hub regeneration
@@ -577,7 +602,7 @@ At the end of every work session:
 ### How the HTML is produced
 
 - Pages are static HTML committed to the repo. Several Node scripts generate them; there is no build step on deploy.
-- `build-pages.mjs` is the original full-site generator. **Do not run it whole**: later generators and finalizers have changed pages it does not know about. Its tail lists finalizers in the order they must run.
+- `build-pages.mjs` is the original full-site generator. It is blocked by default (`--rebuild-everything` overrides; do not use it): later generators and finalizers have changed pages it does not know about. Its tail lists finalizers in the order they must run.
 - Cluster generators run standalone and rewrite only their own pages: `phase3-pages.mjs` (supports `--only=<tool>`), `thermal-pages.mjs`, `validation-pages.mjs`, `energy-pages.mjs`, `dfm-pages.mjs`, `extrusion-pages.mjs`, `film-testing-pages.mjs`. Check `git diff` after running one; see the thermal hub hazard in the 2026-12-22 entry.
 - Target-only finalizers patch single pages idempotently: `parts-per-hour-pages.mjs`, `projected-area-pages.mjs`, `runner-volume-pages.mjs`, `metadata-pages.mjs`, `guide-pages.mjs`, `shot-mass-pages.mjs`, `scrap-rate-pages.mjs` (last).
 - To change a page, change its generator or finalizer **and** the committed HTML, then run the relevant script twice and confirm the second run gives no diff.
@@ -596,17 +621,14 @@ See "Latest state" entries at the top of this file (newest first) and §17 for t
 
 ## 14. NEXT ACTIONS
 
-1. Answers from Codex (questions listed in the 2026-12-22 chat): sources of default values and screen thresholds, the mold-shrinkage convention, the approved-layout reference captures, and the cache-version policy. Record each answer in §16.
-2. Re-check Search Console for the eight "Discovered – currently not indexed" URLs after Google recrawls the deepened pages.
+1. Re-check Search Console for the eight "Discovered – currently not indexed" URLs after Google recrawls the deepened pages.
 
 ---
 
 ## 15. OPEN ISSUES
 
-- **`phase3-pages.mjs` without `--only=`** rewrites the homepage and 14 other files; always use `--only=<tool>`.
-- **Cache versions:** some pages load CSS/JS with an old `?v=` query (e.g. `20261001-projection-2`) even after the files changed; the 600 s cache makes this minor.
-- **Long titles:** 15 titles are 66-74 characters only because of the " | PlasticsCalc" suffix; left unchanged on purpose.
-- **Mobile check width:** the cloud browser used by Claude cannot go below 500 px; 390 px checks need another browser.
+- **External links** have not been checked for dead targets as a set.
+- **Balance-screen thresholds** (80% / 135% / ±30%) and the boss 2x diameter ratio have no published source; the pages say so.
 
 ---
 
@@ -635,6 +657,14 @@ See "Latest state" entries at the top of this file (newest first) and §17 for t
 **Decision:** `handover.md` must be maintained continuously.
 
 **Reason:** Development may move between sessions, devices, and AI coding agents. The repository itself must contain enough context to resume work safely.
+
+### Decision 005 — Questions left open by the Codex handover (closed 2026-12-22)
+
+- **Default values:** defaults are worked examples, not recommendations. A page must say so, and cite a source where one exists.
+- **Mold shrinkage:** cavity = part / (1 - S), because ISO 294-4 defines shrinkage on the cavity dimension.
+- **Approved layout captures (§20):** the image files are not in the repository. The production layout as of commit `c699858` is the reference.
+- **Cache versions:** the server cache is 600 s, so `?v=` strings are not maintained. Leave existing ones; tests expect some of them.
+- **Long titles:** the 15 titles over 65 characters stay, because only the site name is cut.
 
 ---
 

@@ -222,3 +222,6 @@
 .film-testing-page .calc-controls button[type="submit"]:focus-visible{background:var(--signal-dark);border-color:var(--signal-dark)}
 /* Inactive recipe inputs stay hidden without changing the visible-field grid. */
 .calculator[data-calculator="masterbatch-dosage"] .calc-field[hidden]{display:none}
+
+.calculator[data-calculator="mold-heat-removal"] fieldset label{display:flex;align-items:center;gap:10px;min-height:42px}
+.calculator[data-calculator="mold-heat-removal"] input[type="radio"]{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0}

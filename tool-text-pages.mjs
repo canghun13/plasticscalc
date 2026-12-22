@@ -4,22 +4,21 @@ import {pathToFileURL} from 'node:url';
 // Replaces the shared boilerplate paragraphs on calculator pages with text written
 // for each tool: "Inputs and units" (28 pages), plus "What the result supports" and
 // "Sanity check" on the 17 Phase 3 pages that still used the generic cards.
-// Idempotent: it only replaces the exact generic sentences.
-const PHASE3_INPUTS='Use controlled records, CAD, measured production data, the exact resin data sheet, or machine-maker specifications. Keep the material and time basis with the result.';
-const CORE_INPUTS='Enter measured or specified values in the displayed units. Keep units consistent; results are rounded for practical planning. This first release uses the displayed engineering units rather than a unit-switcher.';
+// Idempotent. The inputs paragraph always follows this file; the other cards
+// replace only the exact generic sentences.
 const SANITY='Check the unit basis and whether all quantities describe the same cavity, shot, machine, or production window before comparing values.';
 const GENERIC_SUPPORTS=/<h2>What the result supports<\/h2><p>This result is a first-pass screen for [^<]* planning\. Use it to identify the next record or engineering check, not as a release decision\.<\/p>/;
 const L=(slug,text)=>`<a href="/tools/injection-molding/${slug}.html">${text}</a>`;
 
 export const toolText={
  // Core calculators: inputs only (their decision cards are already tool-specific).
- 'clamp-tonnage':{inputs:'Total projected area in square inches for every cavity and the runner, estimated or measured cavity pressure in psi, and a safety factor (1.1 = 10% margin). Convert cm² with 1 in² = 6.4516 cm², or take the in² total from Projected Area.'},
+ 'clamp-tonnage':{inputs:'Total projected area in square inches for every cavity and the runner, estimated or measured cavity pressure in psi, and a safety factor (1.1 = 10% margin). Convert cm² with 1 in² = 6.4516 cm², or take the in² total from Projected Area. The 4,000 psi default is the low end of the 4,000–8,000 psi average cavity pressure quoted by <a href="https://www.ptonline.com/articles/is-there-a-more-accurate-means-to-calculate-tonnage">Plastics Technology</a>; use a higher value for thin walls, long flow or stiff resins.'},
  'shot-size':{inputs:'Weight of one molded part in g, the number of cavities filled each shot, the cold runner and sprue weight per shot in g (0 for a hot runner without cold sub-runners), and an optional planning allowance in % of the molded shot.'},
  'shot-volume':{inputs:'Complete shot weight in g (parts plus cold runner) and melt density in g/cm³ at the processing temperature. Use solid density only for cooled parts, not here.'},
  'cycle-time':{inputs:'Fill, pack/hold, cooling and mold open-eject-close times in seconds, taken from the machine cycle record or an estimate for each stage. Screw recovery is not entered because it normally runs during cooling.'},
- 'cooling-time':{inputs:'Thickest wall in mm, thermal diffusivity in mm²/s (k ÷ (ρ × cp) from grade data), and melt, mold surface and ejection temperatures in °C. Melt must be hotter than ejection, and ejection hotter than mold.'},
+ 'cooling-time':{inputs:'Thickest wall in mm, thermal diffusivity in mm²/s (k ÷ (ρ × cp) from grade data), and melt, mold surface and ejection temperatures in °C. Melt must be hotter than ejection, and ejection hotter than mold. The 0.12 mm²/s default is an example, not grade data: the <a href="https://solutions.covestro.com/-/media/covestro/solution-center/whitepapers/process-variables---injection-molding.pdf">Covestro process-variables paper</a> uses an effective 0.08 mm²/s for ABS, which raises the default result from 14.28 s to 21.42 s.'},
  'cavity-count':{inputs:'Annual good-part demand, machine hours available per year for this part, cycle time in seconds and planned uptime in %. The result is rounded up to a whole cavity.'},
- 'mold-shrinkage':{inputs:'Target part dimension in mm and linear shrinkage in % for the same flow direction and wall thickness, from the grade data sheet or trials.'},
+ 'mold-shrinkage':{inputs:'Target part dimension in mm and linear shrinkage in % for the same flow direction and wall thickness, from the grade data sheet or trials. The result divides by (1 − shrinkage) because <a href="https://www.iso.org/standard/70413.html">ISO 294-4</a> states molding shrinkage as a percentage of the mold cavity dimension, not of the part.'},
  'resin-weight':{inputs:'Part volume in cm³ from CAD, solid density in g/cm³ from the exact grade, and the number of cavities. Runner mass is added separately with Runner Weight.'},
  'material-cost':{inputs:'Part weight in g, cold-runner weight per shot in g, cavities sharing that runner, resin price per kg in your currency, and unrecovered scrap in %. If every runner is reground and reused, enter 0 g to see the cost without runner loss.'},
  'machine-utilization':{inputs:'Scheduled time, unplanned downtime and planned downtime in minutes for the same shift, day or period.'},
@@ -171,7 +170,7 @@ const GENERIC_RELATED='<p><a href="/guides/">Read the field guides</a> &middot; 
 export function applyToolText(){
  for(const [slug,x]of Object.entries(toolText)){
   const path=`tools/injection-molding/${slug}.html`;let html=readFileSync(path,'utf8');const before=html;
-  for(const generic of [PHASE3_INPUTS,CORE_INPUTS])html=html.replace(`<h2>Inputs and units</h2><p>${generic}</p>`,`<h2>Inputs and units</h2><p>${x.inputs}</p>`);
+  html=html.replace(/<h2>Inputs and units<\/h2><p>[\s\S]*?<\/p>/,()=>`<h2>Inputs and units</h2><p>${x.inputs}</p>`);
   if(x.supports){
    html=html.replace(GENERIC_SUPPORTS,`<h2>What the result supports</h2><p>${x.supports}</p>`);
   html=html.replace(`<h2>Sanity check</h2><p>${SANITY}</p>`,`<h2>Sanity check</h2><p>${x.sanity}</p>`);

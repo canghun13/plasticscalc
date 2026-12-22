@@ -1,3 +1,6 @@
+// SAFETY: this original generator rewrites every page from its first-release content, including the
+// homepage with the owner-managed badge block, and loses later work. It refuses to run by default.
+if(!process.argv.includes('--rebuild-everything')){console.error('build-pages.mjs is blocked: it overwrites the homepage and later page work. See handover.md section 12.');process.exit(1)}
 import {mkdirSync,writeFileSync} from'node:fs';
 const D='https://plasticscalc.com';
 const nav=`<header class="site-header"><div class="wrap top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">PC</span><span class="brand-type"><strong>PlasticsCalc</strong><small>Engineering reference desk</small></span></a><button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation">MENU</button><nav class="nav" id="primary-navigation" aria-label="Primary"><a href="/tools/">Tool index</a><a href="/tools/injection-molding/">Injection molding</a><a href="/tools/materials/">Materials</a><a href="/guides/">Field guides</a><a href="/about.html">Method</a><a href="/contact.html">Contact</a></nav></div></header>`;

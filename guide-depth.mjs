@@ -214,7 +214,7 @@ export const guideDepth={
 <ol>
 <li><strong>Record the stages.</strong> Fill 2.5 s + pack/hold 5 s + cooling 18 s + open, eject and close 5 s = 30.5 s; cooling is 59% of the cycle (${t('cycle-time','Cycle Time')}).</li>
 <li><strong>Check screw recovery.</strong> A 180 cm³ shot at a measured 24 cm³/s plasticizing rate needs 7.5 s (${t('screw-recovery-time','Screw Recovery Time')}). It runs during the 18 s cooling time, so it does not extend the cycle. If recovery were longer than cooling, recovery would set the cycle.</li>
-<li><strong>Compare cooling with a model.</strong> A 3 mm wall with α = 0.12 mm²/s, 240 °C melt, 60 °C mold and 95 °C ejection temperature gives about 14.3 s (${t('cooling-time','Cooling Time')}). The 18 s setting is therefore not obviously excessive, but it is worth a controlled trial.</li>
+<li><strong>Compare cooling with a model.</strong> A 3 mm wall with α = 0.12 mm²/s, 240 °C melt, 60 °C mold and 95 °C ejection temperature gives about 14.3 s (${t('cooling-time','Cooling Time')}). With α = 0.08 mm²/s, the effective value Covestro uses for ABS, the same wall needs about 21.4 s. The recorded 18 s sits between the two, so the model alone cannot say whether it is too long; use grade data and a controlled trial.</li>
 <li><strong>Value the change.</strong> With 4 cavities, 30.5 s gives 472 parts/hour; 27.5 s would give 524 parts/hour, 10.9% more (${t('parts-per-hour','Parts Per Hour')}), if dimensions, warpage and ejection still pass.</li>
 </ol>
 <h2>Why wall thickness dominates cooling</h2>

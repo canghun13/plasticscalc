@@ -13,8 +13,10 @@ const bossCases=[{nominalWall:3,bossWall:1.5,fastenerDiameter:4,outerDiameter:8,
 for(const[index,v]of bossCases.entries()){const r=math.boss(v);near(r.wallRatio,v.bossWall/v.nominalWall*100,`boss wall ${index}`);near(r.diameterRatio,v.outerDiameter/v.fastenerDiameter,`boss diameter ${index}`);near(r.radiusRatio,v.baseRadius/v.nominalWall*100,`boss radius ${index}`)}
 if(math.boss(bossCases[0]).passed!==3||math.boss(bossCases[2]).passed!==0)throw Error('boss decision-matrix boundary classification');
 near(tools['boss-design-checker'].c(bossCases[0]).v,50,'boss default');
-const draftCases=[{actualDraft:2,depth:30,textureMinimum:1,required:1,margin:1},{actualDraft:4,depth:75,textureMinimum:2,required:3,margin:1},{actualDraft:3,depth:101,textureMinimum:5,required:5,margin:-2}];
+const draftCases=[{actualDraft:2,depth:30,textureMinimum:1,required:2,margin:0},{actualDraft:2,depth:25,textureMinimum:0,required:1,margin:1},{actualDraft:1.5,depth:25.1,textureMinimum:0,required:2,margin:-.5},{actualDraft:2,depth:50,textureMinimum:0,required:2,margin:0},{actualDraft:2,depth:50.1,textureMinimum:0,required:3,margin:-1},{actualDraft:4,depth:75,textureMinimum:2,required:3,margin:1},{actualDraft:3,depth:101,textureMinimum:5,required:5,margin:-2}];
 for(const[index,v]of draftCases.entries()){const r=math.draft(v);near(r.required,v.required,`draft required ${index}`);near(r.margin,v.margin,`draft margin ${index}`)}
-if(math.draft(draftCases[0]).meets!==true||math.draft(draftCases[2]).meets!==false)throw Error('draft boundary classification');
-near(tools['draft-texture-checker'].c(draftCases[0]).v,1,'draft default');
-console.log(JSON.stringify({tools:Object.keys(tools).length,independentCases:12,status:'passed'}));
+if(math.draft(draftCases[0]).meets!==true||math.draft(draftCases.at(-1)).meets!==false||math.draft(draftCases[2]).meets!==false)throw Error('draft boundary classification');
+near(tools['draft-texture-checker'].c(draftCases[0]).v,0,'draft default');
+// The boss default must be buildable: bore (OD - 2 x wall) no larger than the fastener.
+const bossDefault=Object.fromEntries(tools['boss-design-checker'].i.map(([k,,v])=>[k,v]));if(bossDefault.outerDiameter-2*bossDefault.bossWall>bossDefault.fastenerDiameter||math.boss(bossDefault).passed!==3)throw Error('boss default geometry');
+console.log(JSON.stringify({tools:Object.keys(tools).length,independentCases:16,status:'passed'}));

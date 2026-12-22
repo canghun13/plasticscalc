@@ -94,3 +94,4 @@ const urls = [...phase3Paths].map(path => `  <url><loc>${D}${path}</loc></url>`)
 writeFileSync('sitemap.xml', sitemap.replace('</urlset>', `\n${urls}\n</urlset>`));
 
 const {applyMetadata}=await import('./metadata-pages.mjs');applyMetadata();
+const {applyGuides}=await import('./guide-pages.mjs');applyGuides();

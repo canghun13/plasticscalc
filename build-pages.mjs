@@ -46,7 +46,9 @@ await import('./refresh-assets.mjs');
 await import('./parts-per-hour-pages.mjs');
 await import('./projected-area-pages.mjs');
 await import('./runner-volume-pages.mjs');
-await import('./shot-mass-pages.mjs');
-// Head-only description overrides; the Scrap finalizer below rewrites body content only.
+// Claude finalizers (2026-12-22): head descriptions and guide depth/breadcrumbs. They run after
+// every finalizer that edits their target pages; shot-mass and scrap must stay last (tests).
 const {applyMetadata}=await import('./metadata-pages.mjs');applyMetadata();
+const {applyGuides}=await import('./guide-pages.mjs');applyGuides();
+await import('./shot-mass-pages.mjs');
 await import('./scrap-rate-pages.mjs');

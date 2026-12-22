@@ -22,12 +22,17 @@
 - 11 core calculators said "This first release uses the displayed engineering units rather than a unit-switcher." under Inputs and units; 17 Phase 3 calculators shared one generic inputs paragraph plus generic "What the result supports" and "Sanity check" cards. New `tool-text-pages.mjs` writes tool-specific text for each (inputs with units and sources; what the result is for; a sanity check with a worked number reproduced from the calculator). It replaces only the exact generic sentences and is idempotent.
 - Hooked into `build-pages.mjs` (after `applyGuides`, before shot-mass/scrap) and into `phase3-pages.mjs`, including the `--only=` path, which previously exited before any finalizer ran: `--only=sprue-volume` used to restore the old description. `metadata-pages.mjs` now also runs on that path.
 - New `tool-text-tests.mjs`: none of the 70 tool pages contains the four boilerplate sentences.
-- Still generic on Phase 3 pages: the FAQ question "What must be checked after using …?" and the "Related workflow" links (guides index / tools index).
+- Phase 3 FAQs and related links: see Fix 9.
 
 ### Fix 8 — llms.txt and guide scripts
 
 - `llms.txt` listed only the injection-molding hub and guides. It now lists every tool hub (including mold cooling, process validation, energy, DFM, extrusion, film testing, materials), the most used calculators, the guide hub and policy pages; every link resolves to a file in the repo.
 - Guide pages loaded `calculators.js` (and on some guides `phase3-calculators.js` / `thermal-calculators.js`) although no guide has a calculator. `guide-pages.mjs` now keeps only `site.js` on the 23 guides and the guide hub, and throws if a guide ever gains a `data-calculator` element.
+
+### Fix 9 — Phase 3 FAQs, related links and `--only` regeneration
+
+- The 17 Phase 3 calculators shared one FAQ question and the same two "Related workflow" links. `tool-text-pages.mjs` (`toolExtra`) now adds one tool-specific FAQ per page (e.g. "Should the runner volume be included?" on Fill Time) and replaces the generic links with three related calculators, the most relevant guide and the guide hub.
+- **Found and fixed:** `phase3-pages.mjs --only=fill-time` dropped the "Next: validate the measured process" block that `validation-pages.mjs` adds, and `--only=machine-cost-per-part` would drop the energy block that `energy-pages.mjs` adds. The `--only` path now re-runs the owning generator for those two pages. `--only` for fill-time, machine-cost-per-part, platen-fit and runner-weight followed by the full finalizer chain produces no diff.
 
 ## Latest state — 2026-12-22 (Claude, session 1)
 
@@ -588,8 +593,7 @@ See "Latest state" entries at the top of this file (newest first) and §17 for t
 ## 14. NEXT ACTIONS
 
 1. Answers from Codex (questions listed in the 2026-12-22 chat): sources of default values and screen thresholds, the mold-shrinkage convention, the approved-layout reference captures, and the cache-version policy. Record each answer in §16.
-2. Phase 3 calculator pages still share one FAQ question and generic "Related workflow" links; replace them with tool-specific questions and links.
-3. Re-check Search Console for the eight "Discovered – currently not indexed" URLs after Google recrawls the deepened pages.
+2. Re-check Search Console for the eight "Discovered – currently not indexed" URLs after Google recrawls the deepened pages.
 
 ---
 

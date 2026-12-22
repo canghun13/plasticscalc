@@ -44,6 +44,130 @@ export const toolText={
  'break-even-volume':{inputs:'Fixed tooling cost, selling price per part and variable cost per part, all in the same currency.',supports:'The number of parts at which contribution per part repays the fixed tooling cost.',sanity:'$80,000 with $3.20 price and $2.00 variable cost breaks even at about 66,667 parts. If price does not exceed variable cost, there is no break-even.'},
 };
 
+
+// Tool-specific FAQ entry and related links for the 17 Phase 3 pages.
+export const toolExtra={
+"runner-weight": {
+"faq": [
+"Should I use solid or melt density for runner weight?",
+"Solid density. The runner is weighed and paid for as cooled material, so its mass uses the same density as the parts."
+],
+"related": "<a href=\"/tools/injection-molding/runner-volume.html\">Runner Volume</a> &middot; <a href=\"/tools/injection-molding/sprue-volume.html\">Sprue Volume</a> &middot; <a href=\"/tools/injection-molding/material-cost.html\">Material Cost</a> &middot; <a href=\"/guides/runner-and-sprue-material-implications.html\">Runner vs hot runner guide</a>"
+},
+"sprue-volume": {
+"faq": [
+"Is the sprue part of the shot?",
+"Yes for a cold sprue: it fills on every cycle and is ejected with the runner. Add it to the runner volume when you check shot size."
+],
+"related": "<a href=\"/tools/injection-molding/runner-volume.html\">Runner Volume</a> &middot; <a href=\"/tools/injection-molding/runner-weight.html\">Runner Weight</a> &middot; <a href=\"/tools/injection-molding/shot-size.html\">Shot Size</a> &middot; <a href=\"/guides/runner-and-sprue-material-implications.html\">Runner vs hot runner guide</a>"
+},
+"screw-stroke": {
+"faq": [
+"Why is the cushion not included?",
+"The result is the stroke that delivers the shot. The cushion is melt left in front of the screw at the end of injection; add it when you compare with the machine's maximum stroke."
+],
+"related": "<a href=\"/tools/injection-molding/shot-volume.html\">Shot Volume</a> &middot; <a href=\"/tools/injection-molding/injection-unit-utilization.html\">Injection Unit Utilization</a> &middot; <a href=\"/tools/injection-molding/residence-time.html\">Residence Time</a> &middot; <a href=\"/guides/machine-sizing-workflow.html\">Machine sizing guide</a>"
+},
+"injection-unit-utilization": {
+"faq": [
+"Why does the usable volume depend on the material?",
+"Makers often rate shot capacity with a reference material. Convert it to a volume, or to your material with melt densities, before comparing."
+],
+"related": "<a href=\"/tools/injection-molding/shot-volume.html\">Shot Volume</a> &middot; <a href=\"/tools/injection-molding/screw-stroke.html\">Screw Stroke</a> &middot; <a href=\"/tools/injection-molding/residence-time.html\">Residence Time</a> &middot; <a href=\"/guides/solid-vs-melt-density.html\">Solid vs melt density guide</a>"
+},
+"residence-time": {
+"faq": [
+"Why does a small shot in a large barrel matter?",
+"The melt stays hot for longer. Heat-sensitive grades can degrade, so compare the result with the resin supplier's residence-time guidance."
+],
+"related": "<a href=\"/tools/injection-molding/injection-unit-utilization.html\">Injection Unit Utilization</a> &middot; <a href=\"/tools/injection-molding/screw-recovery-time.html\">Screw Recovery Time</a> &middot; <a href=\"/tools/injection-molding/cycle-time.html\">Cycle Time</a> &middot; <a href=\"/guides/machine-sizing-workflow.html\">Machine sizing guide</a>"
+},
+"screw-recovery-time": {
+"faq": [
+"Where do I get the plasticizing rate?",
+"Measure it: time screw recovery for a known shot volume at your screw speed and back pressure. Data-sheet rates are for a reference material and condition."
+],
+"related": "<a href=\"/tools/injection-molding/cycle-time.html\">Cycle Time</a> &middot; <a href=\"/tools/injection-molding/cooling-time.html\">Cooling Time</a> &middot; <a href=\"/tools/injection-molding/residence-time.html\">Residence Time</a> &middot; <a href=\"/guides/cycle-time-workflow.html\">Cycle time guide</a>"
+},
+"fill-time": {
+"faq": [
+"Should the runner volume be included?",
+"Yes. The screw fills the runner and the cavities in the same injection stroke, so use the total volume filled."
+],
+"related": "<a href=\"/tools/injection-molding/shot-volume.html\">Shot Volume</a> &middot; <a href=\"/tools/injection-molding/molding-viscosity-curve.html\">Relative Viscosity Curve</a> &middot; <a href=\"/tools/injection-molding/cycle-time.html\">Cycle Time</a> &middot; <a href=\"/guides/scientific-molding-validation-workflow.html\">Process validation guide</a>"
+},
+"platen-fit": {
+"faq": [
+"Is fitting the platen enough to mount the mold?",
+"No. The mold also has to pass the tie bars, sit within the mold-height range and match the ejector, locating ring and clamping pattern."
+],
+"related": "<a href=\"/tools/injection-molding/tie-bar-clearance.html\">Tie-Bar Clearance</a> &middot; <a href=\"/tools/injection-molding/mold-height-fit.html\">Mold Height</a> &middot; <a href=\"/tools/injection-molding/clamp-tonnage.html\">Clamp Tonnage</a> &middot; <a href=\"/guides/mold-fit-checks.html\">Mold fit checks guide</a>"
+},
+"tie-bar-clearance": {
+"faq": [
+"Which mold dimension do I enter?",
+"The largest envelope that has to pass between the tie bars when the mold is loaded, including water fittings, clamps and connectors, in the loading direction."
+],
+"related": "<a href=\"/tools/injection-molding/platen-fit.html\">Platen Fit</a> &middot; <a href=\"/tools/injection-molding/mold-height-fit.html\">Mold Height</a> &middot; <a href=\"/tools/injection-molding/clamp-tonnage.html\">Clamp Tonnage</a> &middot; <a href=\"/guides/mold-fit-checks.html\">Mold fit checks guide</a>"
+},
+"mold-height-fit": {
+"faq": [
+"What about the opening stroke?",
+"It is a separate check: the mold must open far enough to eject and remove the part and runner, within the machine's opening stroke or maximum daylight."
+],
+"related": "<a href=\"/tools/injection-molding/platen-fit.html\">Platen Fit</a> &middot; <a href=\"/tools/injection-molding/tie-bar-clearance.html\">Tie-Bar Clearance</a> &middot; <a href=\"/tools/injection-molding/clamp-tonnage.html\">Clamp Tonnage</a> &middot; <a href=\"/guides/mold-fit-checks.html\">Mold fit checks guide</a>"
+},
+"parts-per-shift": {
+"faq": [
+"How is this different from OEE Capacity?",
+"Parts Per Shift uses one planned-uptime figure and a scrap rate. OEE Capacity splits losses into availability, performance and quality."
+],
+"related": "<a href=\"/tools/injection-molding/parts-per-hour.html\">Parts Per Hour</a> &middot; <a href=\"/tools/injection-molding/oee-capacity.html\">OEE Capacity</a> &middot; <a href=\"/tools/injection-molding/scrap-adjusted-output.html\">Scrap-Adjusted Output</a> &middot; <a href=\"/guides/cycle-time-workflow.html\">Cycle time guide</a>"
+},
+"oee-capacity": {
+"faq": [
+"Can I multiply OEE factors from different periods?",
+"No. Availability, performance and quality must come from the same time window and the same ideal cycle, or the product has no meaning."
+],
+"related": "<a href=\"/tools/injection-molding/parts-per-shift.html\">Parts Per Shift</a> &middot; <a href=\"/tools/injection-molding/machine-utilization.html\">Machine Utilization</a> &middot; <a href=\"/tools/injection-molding/parts-per-hour.html\">Parts Per Hour</a> &middot; <a href=\"/guides/calculator-common-mistakes.html\">Common calculator mistakes</a>"
+},
+"scrap-adjusted-output": {
+"faq": [
+"How do I plan gross output for a good-part target?",
+"Divide the target by (1 − scrap rate). For 9,700 good parts at 3% scrap, plan 10,000 gross parts."
+],
+"related": "<a href=\"/tools/injection-molding/scrap-rate.html\">Scrap Rate</a> &middot; <a href=\"/tools/injection-molding/parts-per-shift.html\">Parts Per Shift</a> &middot; <a href=\"/tools/injection-molding/resin-purchase-quantity.html\">Resin Purchase Quantity</a> &middot; <a href=\"/guides/scrap-and-regrind-planning.html\">Scrap and regrind guide</a>"
+},
+"masterbatch-dosage": {
+"faq": [
+"Why does the basis of the percentage matter?",
+"2% of the total blend and 2% added to the base resin give different masterbatch amounts. Use the basis the supplier states."
+],
+"related": "<a href=\"/tools/injection-molding/regrind-blend.html\">Regrind Blend</a> &middot; <a href=\"/tools/injection-molding/resin-purchase-quantity.html\">Resin Purchase Quantity</a> &middot; <a href=\"/tools/injection-molding/material-cost.html\">Material Cost</a> &middot; <a href=\"/guides/material-usage-for-molding-production.html\">Material usage guide</a>"
+},
+"resin-purchase-quantity": {
+"faq": [
+"Should runner material be in the allocated mass?",
+"Yes, unless the runner is reground and reused within an approved limit. Allocate each shot's runner across the cavities."
+],
+"related": "<a href=\"/tools/injection-molding/resin-weight.html\">Resin Weight</a> &middot; <a href=\"/tools/injection-molding/runner-weight.html\">Runner Weight</a> &middot; <a href=\"/tools/injection-molding/regrind-blend.html\">Regrind Blend</a> &middot; <a href=\"/guides/material-usage-for-molding-production.html\">Material usage guide</a>"
+},
+"machine-cost-per-part": {
+"faq": [
+"What should the machine-hour rate include?",
+"Whatever your costing method assigns to machine time, typically depreciation, floor space, maintenance and energy. State which, so labor and overhead are not counted twice."
+],
+"related": "<a href=\"/tools/injection-molding/material-cost.html\">Material Cost</a> &middot; <a href=\"/tools/injection-molding/mold-amortization.html\">Mold Amortization</a> &middot; <a href=\"/tools/injection-molding/break-even-volume.html\">Break-Even Volume</a> &middot; <a href=\"/guides/injection-molding-cost-estimate.html\">Cost estimate guide</a>"
+},
+"break-even-volume": {
+"faq": [
+"What counts as variable cost per part?",
+"Costs that rise with every part: material, machine time, labor and packaging. Tooling is the fixed cost being repaid."
+],
+"related": "<a href=\"/tools/injection-molding/mold-amortization.html\">Mold Amortization</a> &middot; <a href=\"/tools/injection-molding/machine-cost-per-part.html\">Machine Cost Per Part</a> &middot; <a href=\"/tools/injection-molding/material-cost.html\">Material Cost</a> &middot; <a href=\"/guides/injection-molding-cost-estimate.html\">Cost estimate guide</a>"
+}
+};
+const GENERIC_RELATED='<p><a href="/guides/">Read the field guides</a> &middot; <a href="/tools/injection-molding/">Return to injection molding tools</a></p>';
 export function applyToolText(){
  for(const [slug,x]of Object.entries(toolText)){
   const path=`tools/injection-molding/${slug}.html`;let html=readFileSync(path,'utf8');const before=html;
@@ -55,6 +179,13 @@ export function applyToolText(){
   if(!html.includes(`<h2>Inputs and units</h2><p>${x.inputs}</p>`))throw Error(`${path}: inputs paragraph not found`);
   if(x.supports&&!html.includes(`<p>${x.supports}</p>`))throw Error(`${path}: supports paragraph not found`);
   if(x.sanity&&!html.includes(`<p>${x.sanity}</p>`))throw Error(`${path}: sanity paragraph not found`);
+  const e=toolExtra[slug];
+  if(e){
+   const qa=`<h3>${e.faq[0]}</h3><p>${e.faq[1]}</p>`;
+   if(!html.includes(qa))html=html.replace('<section class="bottom-block bottom-faq"><h2>FAQ</h2>',`<section class="bottom-block bottom-faq"><h2>FAQ</h2>${qa}`);
+   html=html.replace(GENERIC_RELATED,`<p>${e.related} &middot; <a href="/guides/">All field guides</a></p>`);
+   if(!html.includes(qa)||!html.includes(`<p>${e.related} &middot;`))throw Error(`${path}: FAQ or related links not applied`);
+  }
   if(html!==before)writeFileSync(path,html);
  }
 }

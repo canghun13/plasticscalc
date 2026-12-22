@@ -63,6 +63,9 @@ for (const [id, name, description, group, formula, input, example, limitation, s
 
 if (onlyTool) {
   if (onlyTool === 'runner-volume') await import('./runner-volume-pages.mjs');
+  // Other generators append blocks to these Phase 3 pages; re-run them (both are idempotent).
+  if (onlyTool === 'fill-time') await import('./validation-pages.mjs');
+  if (onlyTool === 'machine-cost-per-part') await import('./energy-pages.mjs');
   (await import('./metadata-pages.mjs')).applyMetadata();
   (await import('./tool-text-pages.mjs')).applyToolText();
   process.exit(0);

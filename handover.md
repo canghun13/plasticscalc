@@ -522,83 +522,50 @@ At the end of every work session:
 
 ---
 
-## 12. CURRENT STATUS
+## 12. CURRENT STATUS (rewritten 2026-12-22; the original project-start text is in git history)
 
-### Project Status
+- **Live:** https://plasticscalc.com, served by GitHub Pages from `main` (no workflow file; the built-in Pages build deploys each push). DNS via Cloudflare, `www` redirects to the apex.
+- **Inventory:** 102 HTML files, 101 indexable and in `sitemap.xml` (404 is `noindex,follow`). 63 calculators (52 injection molding, 6 extrusion, 5 film testing), 11 hub/index pages, 23 guides, About/Contact/Privacy/Disclaimer, homepage.
+- **Analytics:** GA4 `G-4HCMML5ENX`, loaded only after the visitor accepts analytics (`assets/js/site.js`). No ads yet; no `ads.txt`.
+- **Maintainer:** Claude (from 2026-12-22), working from a chat session; earlier work by Codex.
+- **Owner-managed area:** the directory-badge block after `</footer>` on the homepage. Never edit, move or regenerate it.
+- **Locked layout:** see §20. Global container, spacing, grid and other site-wide layout CSS need owner approval first.
 
-- Domain selected: `plasticscalc.com`
-- Project concept approved
-- Repository planned: `plasticscalc`
-- README prepared
-- Handover document prepared
-- Development has not yet been initialized in this handover baseline
+### How the HTML is produced
 
-### Initial Focus
+- Pages are static HTML committed to the repo. Several Node scripts generate them; there is no build step on deploy.
+- `build-pages.mjs` is the original full-site generator. **Do not run it whole**: later generators and finalizers have changed pages it does not know about. Its tail lists finalizers in the order they must run.
+- Cluster generators run standalone and rewrite only their own pages: `phase3-pages.mjs` (supports `--only=<tool>`), `thermal-pages.mjs`, `validation-pages.mjs`, `energy-pages.mjs`, `dfm-pages.mjs`, `extrusion-pages.mjs`, `film-testing-pages.mjs`. Check `git diff` after running one; see the thermal hub hazard in the 2026-12-22 entry.
+- Target-only finalizers patch single pages idempotently: `parts-per-hour-pages.mjs`, `projected-area-pages.mjs`, `runner-volume-pages.mjs`, `metadata-pages.mjs`, `guide-pages.mjs`, `shot-mass-pages.mjs`, `scrap-rate-pages.mjs` (last).
+- To change a page, change its generator or finalizer **and** the committed HTML, then run the relevant script twice and confirm the second run gives no diff.
 
-Start with Plastic Injection Molding.
+### Tests
 
-Do not immediately attempt hundreds of pages.
-
-First establish:
-
-- Core layout
-- Reusable calculator architecture
-- Navigation
-- SEO page template
-- 10–20 high-priority calculators
-- Internal-link structure
-- Accuracy-validation process
-
-Then scale.
+- Run every `*tests.mjs` with `node` plus `node verify.mjs`. `blank-input-dom-tests.mjs` needs jsdom from outside the repo (`npm i --prefix ../tooling jsdom`); without it the suite prints SKIP.
 
 ---
 
 ## 13. COMPLETED WORK
 
-- [x] Niche research completed
-- [x] Plastic Injection Molding / Plastics Processing selected
-- [x] Domain selected: `plasticscalc.com`
-- [x] Long-term expansion direction defined
-- [x] Initial calculator categories defined
-- [x] Repository name defined: `plasticscalc`
-- [x] README.md baseline prepared
-- [x] handover.md baseline prepared
+See "Latest state" entries at the top of this file (newest first) and §17 for the original build history. Summary: core injection-molding calculators (2026-07), Phase 3 depth expansion, mold cooling, process validation, energy, DFM, extrusion and film-testing clusters (2026-07 to 2026-09), then weekly fixes and targeted upgrades (2026-09 to 2026-12).
 
 ---
 
 ## 14. NEXT ACTIONS
 
-Recommended next sequence:
-
-1. Create GitHub repository `plasticscalc`.
-2. Initialize Git and project structure.
-3. Add `README.md` and `handover.md`.
-4. Create base HTML/CSS/JS architecture.
-5. Create reusable header/footer partials.
-6. Build homepage structure.
-7. Define calculator-page reusable template.
-8. Research and prioritize the first 20 calculators.
-9. Verify formulas and trusted reference sources.
-10. Implement the first 5 calculators.
-11. Test desktop/mobile behavior.
-12. Add robots.txt, sitemap.xml, llms.txt, and privacy page.
-13. Configure GitHub Pages.
-14. Connect `plasticscalc.com`.
-15. Add Search Console and Analytics when deployment is live.
+1. Answers from Codex (questions listed in the 2026-12-22 chat): sources of default values and screen thresholds, the mold-shrinkage convention, the approved-layout reference captures, and the cache-version policy. Record each answer in §16.
+2. Remaining thin pages: the three validation guides (~230 words) and the Phase 3 calculator pages that still carry generic "Use controlled records, CAD, measured production data…" input text.
+3. `llms.txt` lists only the injection-molding hub and guides; add the extrusion, film-testing and materials hubs.
+4. Re-check Search Console for the eight "Discovered – currently not indexed" URLs after Google recrawls the deepened pages.
 
 ---
 
 ## 15. OPEN ISSUES
 
-None yet.
-
-Future issues should be recorded here with:
-
-- Problem
-- Affected files/pages
-- Cause if known
-- What has already been tried
-- Recommended next step
+- **Thermal hub regeneration hazard:** `thermal-pages.mjs` drops the energy-cluster block from `mold-cooling-thermal-control.html` (details in the 2026-12-22 entry).
+- **Cache versions:** some pages load CSS/JS with an old `?v=` query (e.g. `20261001-projection-2`) even after the files changed; the 600 s cache makes this minor.
+- **Long titles:** 15 titles are 66-74 characters only because of the " | PlasticsCalc" suffix; left unchanged on purpose.
+- **Mobile check width:** the cloud browser used by Claude cannot go below 500 px; 390 px checks need another browser.
 
 ---
 

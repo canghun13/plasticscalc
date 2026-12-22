@@ -69,27 +69,28 @@ PlasticsCalc should be structured so it can later expand into:
 - No required user accounts
 - No server-side application dependency
 
-## Recommended Structure
+## Repository Structure
 
 ```text
 plasticscalc/
-├─ index.html
+├─ index.html, about.html, contact.html, privacy.html, disclaimer.html, 404.html
 ├─ tools/
-├─ blog/
-├─ assets/
-│  ├─ css/
-│  ├─ js/
-│  └─ icons/
-├─ partials/
-│  ├─ header.html
-│  └─ footer.html
-├─ privacy.html
-├─ robots.txt
-├─ sitemap.xml
-├─ llms.txt
+│  ├─ index.html
+│  ├─ injection-molding/   52 calculators + 4 cluster hubs + index
+│  ├─ extrusion/           6 calculators + index
+│  ├─ film-testing/        5 calculators + index
+│  └─ materials/           materials hub
+├─ guides/                 23 field guides + index
+├─ assets/ (css, js, icons)
+├─ *-pages.mjs             page generators and target-only finalizers
+├─ *tests.mjs, verify.mjs  regression tests and site verifier
+├─ research/               weekly review notes
+├─ robots.txt, sitemap.xml, llms.txt, CNAME
 ├─ README.md
-└─ handover.md
+└─ handover.md             operational source of truth — read first
 ```
+
+Header and footer markup is generated inside each page by the generators; there is no `partials/` or `blog/` folder. See `handover.md` §12 for which script produces which page and which ones must not be run.
 
 ## SEO Principles
 
